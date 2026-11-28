@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>الهرم نت | AL-HARAM NET</title>
+    <title>أفق نت | OFOQ NET</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         /* 1. ليلي أسود عميق ومريح للعين (الافتراضي) */
@@ -147,9 +147,9 @@
         }
 
         .center-logo {
-            width: 56px;
-            height: 56px;
-            border-radius: 18px;
+            width: 60px;
+            height: 60px;
+            border-radius: 20px;
             background: linear-gradient(145deg, var(--accent), var(--accent-2));
             display: flex;
             align-items: center;
@@ -159,22 +159,26 @@
         }
 
         .center-logo svg {
-            width: 30px;
-            height: 30px;
-            fill: #07090d;
+            width: 34px;
+            height: 34px;
+            fill: none;
+            stroke: #07090d;
+            stroke-width: 2.3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
         .center-ar {
-            font-size: 1.65rem;
+            font-size: 1.7rem;
             font-weight: 900;
             color: var(--accent);
             line-height: 1.15;
         }
 
         .center-en {
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             font-weight: 800;
-            letter-spacing: 2px;
+            letter-spacing: 2.5px;
             color: var(--accent-2);
             direction: ltr;
             margin-top: 2px;
@@ -852,22 +856,26 @@
     <div class="container">
         <!-- زر تبديل الألوان في الركن -->
         <div class="corner-row">
-            <button type="button" class="corner-theme-btn" onclick="HaramNet.cycleTheme()">
+            <button type="button" class="corner-theme-btn" onclick="OfoqNet.cycleTheme()">
                 <span id="themeBadgeIcon">🖤</span>
                 <span id="themeBadgeName">اللون: ليلي أسود</span>
             </button>
         </div>
 
-        <!-- اسم الشبكة والشعار في منتصف الصفحة -->
+        <!-- اسم الشبكة وشعارها في منتصف الصفحة -->
         <div class="center-brand">
             <div class="center-logo">
+                <!-- شعار الأفق وموجات الاتصال اللاسلكي -->
                 <svg viewBox="0 0 24 24">
-                    <path d="M12 2L1.5 19.5h21L12 2zm0 5.4l6.2 10.6H5.8L12 7.4z"/>
+                    <path d="M2 17h20" />
+                    <path d="M6 17a6 6 0 0 1 12 0" />
+                    <path d="M4.5 11.5a10.5 10.5 0 0 1 15 0" />
+                    <path d="M8.5 8a6 6 0 0 1 7 0" />
                 </svg>
             </div>
-            <div class="center-ar">الهرم نت</div>
-            <div class="center-en">AL-HARAM NET</div>
-            <div class="center-sub">شبكة الإنترنت اللاسلكي</div>
+            <div class="center-ar">أفق نت</div>
+            <div class="center-en">OFOQ NET</div>
+            <div class="center-sub">شبكة الإنترنت اللاسلكي فائق السرعة</div>
             <div id="onlinePill" class="live-pill">
                 <span class="dot"></span> متصل الآن
             </div>
@@ -875,8 +883,8 @@
 
         <!-- شريط التنقل بعد تسجيل الدخول فقط (صفحة الاستهلاك لا تظهر قبل التسجيل) -->
         <div id="postLoginNav" class="post-login-nav">
-            <button type="button" id="nav-status" class="post-nav-btn active" onclick="HaramNet.showPage('status')">صفحة الاستهلاك</button>
-            <button type="button" id="nav-plans" class="post-nav-btn" onclick="HaramNet.showPage('plans')">الباقات والأسعار</button>
+            <button type="button" id="nav-status" class="post-nav-btn active" onclick="OfoqNet.showPage('status')">صفحة الاستهلاك</button>
+            <button type="button" id="nav-plans" class="post-nav-btn" onclick="OfoqNet.showPage('plans')">الباقات والأسعار</button>
         </div>
 
         <!-- ==================== 1. صفحة تسجيل الدخول ==================== -->
@@ -884,7 +892,7 @@
             <!-- شريط متحرك للشكر والترحيب والعروض القريبة -->
             <div class="marquee-box">
                 <div class="marquee-track">
-                    مرحباً بكم في شبكة الهرم نت • نشكركم على ثقتكم وانضمامكم إلينا في انطلاقة الشبكة الجديدة • ترقبوا عروضاً ومزايا حصرية قريباً جداً
+                    مرحباً بكم في شبكة أفق نت (OFOQ NET) • نشكركم على ثقتكم وانضمامكم إلينا في انطلاقة الشبكة الجديدة • ترقبوا عروضاً ومزايا حصرية قريباً جداً
                 </div>
             </div>
 
@@ -897,16 +905,16 @@
             <div id="promoNotice" class="dismiss-banner">
                 <div>
                     <strong>🎬⚽ متابعة المسلسلات والرياضة المباشرة</strong>
-                    <p>تتوفر للمشتركين داخل صفحة الاستهلاك فور تعبئة الكرت.</p>
+                    <p>تتوفر لمشتركي أفق نت داخل صفحة الاستهلاك فور تعبئة الكرت.</p>
                 </div>
-                <button type="button" class="close-x" title="إزالة الإشعار" onclick="HaramNet.closeNotice()">✕</button>
+                <button type="button" class="close-x" title="إزالة الإشعار" onclick="OfoqNet.closeNotice()">✕</button>
             </div>
 
             <!-- إدخال الكرت -->
             <div class="box-card">
                 <div class="box-title">تسجيل الدخول وتعبئة الكرت</div>
                 <div class="box-desc">أدخل رقم الكرت لتفعيل الجلسة والانتقال إلى صفحة الاستهلاك</div>
-                <form name="login" action="$(link-login-only)" method="post" onsubmit="return HaramNet.handleLogin(event)">
+                <form name="login" action="$(link-login-only)" method="post" onsubmit="return OfoqNet.handleLogin(event)">
                     <input type="hidden" name="dst" value="$(link-orig)" />
                     <input type="hidden" name="popup" value="true" />
                     <input type="text" id="cardInput" name="username" class="input-card" placeholder="أدخل رقم الكرت" required autocomplete="off">
@@ -923,16 +931,16 @@
                     <option value="الباقة (4): 2.5 جيجا — 500 ريال (أسبوع)">الباقة (4): 2.5 جيجا — 500 ريال • أسبوع</option>
                     <option value="الباقة (5): 4 جيجا — 1000 ريال (30 يوم)">الباقة (5): 4 جيجا — 1000 ريال • 30 يوم</option>
                 </select>
-                <button type="button" class="btn-jaib" onclick="HaramNet.openJaibModal()">🔴 الدفع عبر محفظة جيب</button>
-                <button type="button" class="btn-wa" onclick="HaramNet.openWaModal()">💬 طلب الكروت عبر واتساب</button>
+                <button type="button" class="btn-jaib" onclick="OfoqNet.openJaibModal()">🔴 الدفع عبر محفظة جيب</button>
+                <button type="button" class="btn-wa" onclick="OfoqNet.openWaModal()">💬 طلب الكروت عبر واتساب</button>
             </div>
 
             <!-- نقاط البيع + الملاحظات والبرامج + الباقات والأسعار + القرآن الكريم -->
             <div class="menu-4">
-                <button type="button" class="menu-btn" onclick="HaramNet.openModal('posModal')">📍 نقاط البيع</button>
-                <button type="button" class="menu-btn" onclick="HaramNet.showPage('notes')">📌 الملاحظات والبرامج</button>
-                <button type="button" class="menu-btn" onclick="HaramNet.showPage('plans')">💎 الباقات والأسعار</button>
-                <button type="button" class="menu-btn" onclick="HaramNet.openModal('quranModal')">📖 القرآن الكريم</button>
+                <button type="button" class="menu-btn" onclick="OfoqNet.openModal('posModal')">📍 نقاط البيع</button>
+                <button type="button" class="menu-btn" onclick="OfoqNet.showPage('notes')">📌 الملاحظات والبرامج</button>
+                <button type="button" class="menu-btn" onclick="OfoqNet.showPage('plans')">💎 الباقات والأسعار</button>
+                <button type="button" class="menu-btn" onclick="OfoqNet.openModal('quranModal')">📖 القرآن الكريم</button>
             </div>
         </div>
 
@@ -942,12 +950,12 @@
                 <div class="success-icon">✓</div>
                 <h2>تم تسجيل الدخول بنجاح</h2>
                 <p>
-                    شكراً لاختيارك شبكة الهرم نت، والرجاء استخدام الشبكة بما يرضي الله عز وجل.
+                    شكراً لاختيارك شبكة أفق نت، والرجاء استخدام الشبكة بما يرضي الله عز وجل.
                 </p>
                 <div class="transfer-alert-box">
                     🔔 إشعار الانتقال: جاري تحويلك الآن إلى صفحة الاستهلاك...
                 </div>
-                <button type="button" class="btn-accent" onclick="HaramNet.showPage('status')">الانتقال إلى صفحة الاستهلاك الآن</button>
+                <button type="button" class="btn-accent" onclick="OfoqNet.showPage('status')">الانتقال إلى صفحة الاستهلاك الآن</button>
             </div>
         </div>
 
@@ -1002,9 +1010,9 @@
             <div class="media-card">
                 <div>
                     <h3>🎬⚽ متابعة المسلسلات والرياضة المباشرة</h3>
-                    <p>متاحة لمشتركي الشبكة بعد تفعيل الكرت</p>
+                    <p>متاحة لمشتركي أفق نت بعد تفعيل الكرت</p>
                 </div>
-                <button type="button" class="btn-stream" onclick="HaramNet.openModal('streamModal')">متابعة الآن</button>
+                <button type="button" class="btn-stream" onclick="OfoqNet.openModal('streamModal')">متابعة الآن</button>
             </div>
 
             <div class="tip-box">
@@ -1012,7 +1020,7 @@
                 <span>ننصح بالاحتفاظ بالكرت حتى ينتهي فلسنا مسؤولين عن نسيان الرمز</span>
             </div>
 
-            <button type="button" class="btn-logout" onclick="HaramNet.logout()">تسجيل الخروج</button>
+            <button type="button" class="btn-logout" onclick="OfoqNet.logout()">تسجيل الخروج</button>
         </div>
 
         <!-- ==================== 4. صفحة الملاحظات والبرامج ==================== -->
@@ -1021,12 +1029,12 @@
 
             <div class="note-item">
                 <strong>ملاحظة 1</strong>
-                <p>لإخوة العملاء نود إحاطتكم علماً بأنه تم زيادة رصيد كمية التحميل بنسبة 30%</p>
+                <p>لإخوة العملاء في أفق نت نود إحاطتكم علماً بأنه تم زيادة رصيد كمية التحميل بنسبة 30%</p>
             </div>
 
             <div class="note-item">
                 <strong>ملاحظة 2</strong>
-                <p>والآن مع الشبكة خدمة الوايرليس فائق السرعة تدعم الأجهزة الحديثة حتى بأقل إشارة ممكنة، حمّل التطبيق الخاص بإظهار الشبكة والتردد من هنا</p>
+                <p>والآن مع أفق نت خدمة الوايرليس فائق السرعة تدعم الأجهزة الحديثة حتى بأقل إشارة ممكنة، حمّل التطبيق الخاص بإظهار الشبكة والتردد من هنا</p>
                 <button type="button" class="note-link-btn" onclick="alert('رابط تحميل تطبيق إظهار الشبكة والتردد جاهز للربط.')">تحميل التطبيق من هنا</button>
             </div>
 
@@ -1044,28 +1052,28 @@
 
             <div class="note-item">
                 <strong>ملاحظة 5</strong>
-                <p>عزيزي المشترك للدخول لصفحة معلومات الكرت والاستعلام عن الرصيد المتبقي يرجى تسجيل التالي بالمتصفح: <strong>b.net</strong></p>
-                <button type="button" class="note-link-btn" onclick="HaramNet.promptLoginForStatus()">تعبئة كرت لفتح الاستهلاك</button>
+                <p>عزيزي المشترك للدخول لصفحة معلومات الكرت والاستعلام عن الرصيد المتبقي يرجى تسجيل التالي بالمتصفح: <strong>ofoq.net</strong></p>
+                <button type="button" class="note-link-btn" onclick="OfoqNet.promptLoginForStatus()">تعبئة كرت لفتح الاستهلاك</button>
             </div>
 
             <div class="note-item">
                 <strong>ملاحظة 6</strong>
                 <p>نحيطكم علماً بأنه يوجد لدينا خدمة حاسب من بنك الكريمي على الرقم التالي: <strong id="kuraimiCode">993045</strong></p>
-                <button type="button" class="note-link-btn" onclick="HaramNet.copyText('kuraimiCode')">نسخ رقم حاسب الكريمي</button>
+                <button type="button" class="note-link-btn" onclick="OfoqNet.copyText('kuraimiCode')">نسخ رقم حاسب الكريمي</button>
             </div>
 
-            <button type="button" class="menu-btn" style="width: 100%; margin-top: 6px;" onclick="HaramNet.showPage('login')">الرجوع إلى الصفحة الرئيسية</button>
+            <button type="button" class="menu-btn" style="width: 100%; margin-top: 6px;" onclick="OfoqNet.showPage('login')">الرجوع إلى الصفحة الرئيسية</button>
         </div>
 
         <!-- ==================== 5. صفحة الباقات والأسعار (الباقات 1 إلى 10) ==================== -->
         <div id="page-plans" class="page-view">
             <div class="box-title">الباقات والأسعار</div>
             <div class="plans-grid" id="plansContainer"></div>
-            <button type="button" class="menu-btn" style="width: 100%;" onclick="HaramNet.backFromPlans()">الرجوع</button>
+            <button type="button" class="menu-btn" style="width: 100%;" onclick="OfoqNet.backFromPlans()">الرجوع</button>
         </div>
 
         <div class="footer">
-            AL-HARAM NET • Developed &amp; Powered By ABDO ALWASEA ZAHER © 2023
+            OFOQ NET • Developed &amp; Powered By ABDO ALWASEA ZAHER © 2026
         </div>
     </div>
 
@@ -1073,14 +1081,14 @@
     <div id="jaibModal" class="modal-bg">
         <div class="modal-box">
             <h3>🔴 الشراء عبر محفظة جيب</h3>
-            <p>حوّل قيمة الباقة إلى رقم محفظة جيب الخاص بالشبكة:</p>
+            <p>حوّل قيمة الباقة إلى رقم محفظة جيب الخاص بشبكة أفق نت:</p>
             <div class="copy-box">
                 <strong id="jaibAccVal">777000111</strong>
-                <button type="button" class="copy-btn" onclick="HaramNet.copyText('jaibAccVal')">نسخ</button>
+                <button type="button" class="copy-btn" onclick="OfoqNet.copyText('jaibAccVal')">نسخ</button>
             </div>
             <p id="jaibPkgText" style="color: var(--accent); font-weight: 800; margin-bottom: 10px;"></p>
-            <button type="button" class="btn-accent" onclick="HaramNet.sendWa('jaib')">إرسال إشعار واتساب</button>
-            <button type="button" class="modal-close" onclick="HaramNet.closeModal('jaibModal')">إغلاق</button>
+            <button type="button" class="btn-accent" onclick="OfoqNet.sendWa('jaib')">إرسال إشعار واتساب</button>
+            <button type="button" class="modal-close" onclick="OfoqNet.closeModal('jaibModal')">إغلاق</button>
         </div>
     </div>
 
@@ -1088,25 +1096,25 @@
     <div id="waModal" class="modal-bg">
         <div class="modal-box">
             <h3>💬 طلب الكروت عبر واتساب</h3>
-            <p>تواصل مع إدارة الشبكة لطلب الكرت عبر واتساب:</p>
+            <p>تواصل مع إدارة شبكة أفق نت لطلب الكرت عبر واتساب:</p>
             <div class="copy-box">
                 <strong id="waNumVal">+967770000000</strong>
-                <button type="button" class="copy-btn" onclick="HaramNet.copyText('waNumVal')">نسخ</button>
+                <button type="button" class="copy-btn" onclick="OfoqNet.copyText('waNumVal')">نسخ</button>
             </div>
             <p id="waPkgText" style="color: #34d399; font-weight: 800; margin-bottom: 10px;"></p>
-            <button type="button" class="btn-wa" onclick="HaramNet.sendWa('order')">إرسال الطلب عبر واتساب</button>
-            <button type="button" class="modal-close" onclick="HaramNet.closeModal('waModal')">إغلاق</button>
+            <button type="button" class="btn-wa" onclick="OfoqNet.sendWa('order')">إرسال الطلب عبر واتساب</button>
+            <button type="button" class="modal-close" onclick="OfoqNet.closeModal('waModal')">إغلاق</button>
         </div>
     </div>
 
     <!-- نافذة نقاط البيع -->
     <div id="posModal" class="modal-bg">
         <div class="modal-box">
-            <h3>📍 نقاط البيع</h3>
+            <h3>📍 نقاط بيع أفق نت</h3>
             <div class="pos-list">
                 <div class="pos-item">
                     <strong>نقطة البيع (1)</strong>
-                    بقالة الهرم — الشارع الرئيسي
+                    بقالة الأفق — الشارع الرئيسي
                 </div>
                 <div class="pos-item">
                     <strong>نقطة البيع (2)</strong>
@@ -1117,7 +1125,7 @@
                     متاح للشراء الفوري وطلب الكروت عبر واتساب
                 </div>
             </div>
-            <button type="button" class="modal-close" onclick="HaramNet.closeModal('posModal')">إغلاق</button>
+            <button type="button" class="modal-close" onclick="OfoqNet.closeModal('posModal')">إغلاق</button>
         </div>
     </div>
 
@@ -1126,7 +1134,7 @@
         <div class="modal-box">
             <h3>📖 القرآن الكريم</h3>
             <p>﴿ وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنصِتُوا لَعَلَّكُمْ تُرْحَمُونَ ﴾</p>
-            <button type="button" class="modal-close" onclick="HaramNet.closeModal('quranModal')">إغلاق</button>
+            <button type="button" class="modal-close" onclick="OfoqNet.closeModal('quranModal')">إغلاق</button>
         </div>
     </div>
 
@@ -1137,12 +1145,12 @@
             <p>اختر القسم المطلوب متابعته:</p>
             <button type="button" class="btn-stream" style="width: 100%; margin-top: 10px; padding: 11px;" onclick="alert('جاري فتح البث الرياضي المباشر...')">⚽ البث الرياضي المباشر</button>
             <button type="button" class="btn-accent" style="width: 100%; margin-top: 8px; padding: 11px;" onclick="alert('جاري فتح مكتبة المسلسلات...')">🎬 مكتبة المسلسلات</button>
-            <button type="button" class="modal-close" onclick="HaramNet.closeModal('streamModal')">إغلاق</button>
+            <button type="button" class="modal-close" onclick="OfoqNet.closeModal('streamModal')">إغلاق</button>
         </div>
     </div>
 
     <script>
-        const HaramNet = {
+        const OfoqNet = {
             isLoggedIn: false,
             jaibAcc: "777000111",
             waPhone: "967770000000",
@@ -1192,7 +1200,7 @@
                             <div class="plan-data">${p.data}</div>
                             <div class="plan-price">السعر: ${p.price}</div>
                             <div class="plan-dur">المدة: ${p.dur}</div>
-                            <button type="button" class="btn-order-plan" onclick="HaramNet.orderSpecificPlan('${label.replace(/'/g, "\\'")}')">اطلب الأن</button>
+                            <button type="button" class="btn-order-plan" onclick="OfoqNet.orderSpecificPlan('${label.replace(/'/g, "\\'")}')">اطلب الأن</button>
                         </div>
                     `;
                 }).join("");
@@ -1286,8 +1294,8 @@
 
             sendWa(mode) {
                 const msg = mode === "jaib"
-                    ? `مرحباً شبكة الهرم نت، تم التحويل عبر محفظة جيب لـ (${this.chosenPackage}).`
-                    : `مرحباً شبكة الهرم نت، أرغب في طلب (${this.chosenPackage}) عبر واتساب.`;
+                    ? `مرحباً شبكة أفق نت (OFOQ NET)، تم التحويل عبر محفظة جيب لـ (${this.chosenPackage}).`
+                    : `مرحباً شبكة أفق نت (OFOQ NET)، أرغب في طلب (${this.chosenPackage}) عبر واتساب.`;
                 window.open(`https://wa.me/${this.waPhone}?text=${encodeURIComponent(msg)}`, "_blank");
             },
 
@@ -1306,7 +1314,7 @@
             }
         };
 
-        HaramNet.init();
+        OfoqNet.init();
     </script>
 </body>
 </html>
