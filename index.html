@@ -1,57 +1,53 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="stadium">
+<html lang="ar" dir="rtl" data-theme="night-black">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>الهرم نت | AL-HARAM NET</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        /* 1. شكل ملعب مريح للعين (الافتراضي) */
+        /* 1. ليلي أسود عميق ومريح للعين (الافتراضي) */
+        :root[data-theme="night-black"] {
+            --bg-base: #040507;
+            --bg-pattern: radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.09) 0%, transparent 50%);
+            --panel: #0b0d12;
+            --card: #121620;
+            --card-dark: #07090d;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.09);
+            --accent: #fbbf24;
+            --accent-2: #38bdf8;
+            --shadow: 0 24px 60px rgba(0, 0, 0, 0.82);
+        }
+
+        /* 2. شكل ملعب مريح للعين */
         :root[data-theme="stadium"] {
-            --bg-base: #092618;
+            --bg-base: #082416;
             --bg-pattern:
                 repeating-linear-gradient(
                     0deg,
-                    rgba(74, 222, 128, 0.055) 0px,
-                    rgba(74, 222, 128, 0.055) 46px,
+                    rgba(74, 222, 128, 0.05) 0px,
+                    rgba(74, 222, 128, 0.05) 46px,
                     rgba(16, 185, 129, 0.02) 46px,
                     rgba(16, 185, 129, 0.02) 92px
                 ),
                 radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.12) 0%, transparent 46%);
-            --panel: #0d3220;
-            --card: #13422b;
-            --card-dark: #082215;
+            --panel: #0c2f1e;
+            --card: #123e29;
+            --card-dark: #071f13;
             --text: #ecfdf5;
             --muted: #a7f3d0;
-            --border: rgba(167, 243, 208, 0.18);
+            --border: rgba(167, 243, 208, 0.16);
             --accent: #fbbf24;
             --accent-2: #34d399;
-            --shadow: 0 22px 54px rgba(2, 18, 10, 0.55);
-        }
-
-        /* 2. ليلي مريح للعين */
-        :root[data-theme="night-gold"] {
-            --bg-base: #0b101b;
-            --bg-pattern:
-                radial-gradient(circle at 15% 12%, rgba(251, 191, 36, 0.12) 0%, transparent 42%),
-                radial-gradient(circle at 88% 15%, rgba(56, 189, 248, 0.11) 0%, transparent 44%);
-            --panel: #131b2e;
-            --card: #1a253e;
-            --card-dark: #0d1322;
-            --text: #f1f5f9;
-            --muted: #94a3b8;
-            --border: rgba(148, 163, 184, 0.16);
-            --accent: #fbbf24;
-            --accent-2: #38bdf8;
-            --shadow: 0 22px 54px rgba(3, 7, 18, 0.6);
+            --shadow: 0 22px 54px rgba(2, 16, 9, 0.6);
         }
 
         /* 3. نهاري هادئ ومريح */
         :root[data-theme="day-bright"] {
             --bg-base: #eef2f6;
-            --bg-pattern:
-                radial-gradient(circle at 12% 10%, rgba(217, 119, 6, 0.11) 0%, transparent 42%),
-                radial-gradient(circle at 88% 12%, rgba(2, 132, 199, 0.1) 0%, transparent 42%);
+            --bg-pattern: radial-gradient(circle at 50% 0%, rgba(217, 119, 6, 0.1) 0%, transparent 48%);
             --panel: #ffffff;
             --card: #f8fafc;
             --card-dark: #e8eef5;
@@ -63,21 +59,19 @@
             --shadow: 0 18px 44px rgba(15, 23, 42, 0.09);
         }
 
-        /* 4. ليلي هادئ بلمسة سيان وبنفسج */
+        /* 4. ليلي نيون هادئ */
         :root[data-theme="night-neon"] {
-            --bg-base: #0d0a1d;
-            --bg-pattern:
-                radial-gradient(circle at 20% 15%, rgba(167, 139, 250, 0.14) 0%, transparent 42%),
-                radial-gradient(circle at 85% 20%, rgba(45, 212, 191, 0.12) 0%, transparent 42%);
-            --panel: #16122e;
-            --card: #1f193e;
-            --card-dark: #0f0c20;
+            --bg-base: #090714;
+            --bg-pattern: radial-gradient(circle at 50% 0%, rgba(167, 139, 250, 0.14) 0%, transparent 48%);
+            --panel: #120e24;
+            --card: #1a1534;
+            --card-dark: #0b0818;
             --text: #f5f3ff;
             --muted: #c4b5fd;
             --border: rgba(196, 181, 253, 0.15);
             --accent: #2dd4bf;
             --accent-2: #a78bfa;
-            --shadow: 0 22px 54px rgba(5, 3, 18, 0.65);
+            --shadow: 0 22px 54px rgba(4, 2, 14, 0.72);
         }
 
         :root {
@@ -109,110 +103,98 @@
             width: 100%;
             max-width: 490px;
             background: var(--panel);
-            border: 1.5px solid var(--border);
-            border-radius: 26px;
-            padding: 20px;
-            box-shadow: var(--shadow);
-        }
-
-        /* مبدل الألوان المتعددة */
-        .theme-bar {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
-            background: var(--card-dark);
             border: 1px solid var(--border);
-            padding: 6px;
-            border-radius: 16px;
-            margin-bottom: 14px;
+            border-radius: 26px;
+            padding: 18px 20px 22px;
+            box-shadow: var(--shadow);
+            position: relative;
         }
 
-        .t-btn {
-            background: transparent;
-            color: var(--muted);
-            border: 1px solid transparent;
-            border-radius: 11px;
-            padding: 7px 4px;
-            font-size: 0.74rem;
+        /* زر الألوان في الركن */
+        .corner-row {
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: 6px;
+        }
+
+        .corner-theme-btn {
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.76rem;
             font-weight: 800;
             cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .corner-theme-btn:hover {
+            border-color: var(--accent);
+        }
+
+        /* اسم الشبكة والشعار في منتصف الصفحة */
+        .center-brand {
             text-align: center;
-        }
-
-        .t-btn.active {
-            background: var(--accent);
-            color: #090d16;
-            font-weight: 900;
-        }
-
-        /* الهيدر والشعار المنسق بالعربي والإنجليزي */
-        .header {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 22px;
-            padding: 16px;
+            padding: 6px 0 14px;
+            border-bottom: 1px solid var(--border);
             margin-bottom: 14px;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: space-between;
-            gap: 12px;
         }
 
-        .brand-logo-wrap {
-            width: 58px;
-            height: 58px;
+        .center-logo {
+            width: 56px;
+            height: 56px;
             border-radius: 18px;
             background: linear-gradient(145deg, var(--accent), var(--accent-2));
             display: flex;
             align-items: center;
             justify-content: center;
-            flex-shrink: 0;
-            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22);
+            margin-bottom: 8px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
         }
 
-        .brand-logo-wrap svg {
-            width: 32px;
-            height: 32px;
-            fill: #08120c;
+        .center-logo svg {
+            width: 30px;
+            height: 30px;
+            fill: #07090d;
         }
 
-        .brand-text-box {
-            flex: 1;
-            text-align: right;
-        }
-
-        .brand-ar-title {
-            font-size: 1.55rem;
+        .center-ar {
+            font-size: 1.65rem;
             font-weight: 900;
             color: var(--accent);
             line-height: 1.15;
         }
 
-        .brand-en-sub {
-            font-size: 0.78rem;
+        .center-en {
+            font-size: 0.8rem;
             font-weight: 800;
-            letter-spacing: 1.5px;
+            letter-spacing: 2px;
             color: var(--accent-2);
             direction: ltr;
-            text-align: right;
             margin-top: 2px;
         }
 
-        .brand-tagline {
-            font-size: 0.78rem;
+        .center-sub {
+            font-size: 0.8rem;
             color: var(--muted);
-            margin-top: 2px;
+            margin-top: 3px;
         }
 
         .live-pill {
             display: none;
             align-items: center;
-            gap: 5px;
-            margin-top: 6px;
+            gap: 6px;
+            margin-top: 8px;
             background: rgba(16, 185, 129, 0.16);
             color: #34d399;
             border: 1px solid rgba(52, 211, 153, 0.35);
-            padding: 3px 11px;
+            padding: 3px 12px;
             border-radius: 999px;
             font-size: 0.75rem;
             font-weight: 800;
@@ -225,37 +207,47 @@
             background: #34d399;
         }
 
-        /* شريط الترحيب والشكر والعروض القريبة في صفحة تسجيل الدخول */
-        .welcome-ribbon {
-            background: linear-gradient(135deg, rgba(251, 191, 36, 0.14), rgba(52, 211, 153, 0.12));
+        /* شريط متحرك للشكر والترحيب والعروض القريبة */
+        .marquee-box {
+            background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 13px 15px;
-            margin-bottom: 12px;
+            border-radius: 14px;
+            padding: 9px 12px;
+            overflow: hidden;
+            white-space: nowrap;
+            margin-bottom: 10px;
         }
 
-        .welcome-ribbon .ribbon-badge {
+        .marquee-track {
             display: inline-block;
-            font-size: 0.72rem;
-            font-weight: 900;
-            background: var(--accent);
-            color: #090d16;
-            padding: 2px 10px;
-            border-radius: 999px;
-            margin-bottom: 6px;
+            padding-right: 100%;
+            animation: scrollTicker 18s linear infinite;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--accent);
         }
 
-        .welcome-ribbon h2 {
-            font-size: 0.94rem;
-            font-weight: 900;
+        .marquee-box:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes scrollTicker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* آية قرآنية مباشرة تحت الشريط المتحرك */
+        .quran-under-ticker {
+            background: var(--card-dark);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 10px 14px;
+            text-align: center;
+            font-size: 0.84rem;
+            font-weight: 700;
             color: var(--text);
-            margin-bottom: 4px;
-        }
-
-        .welcome-ribbon p {
-            font-size: 0.79rem;
-            color: var(--muted);
-            line-height: 1.6;
+            line-height: 1.7;
+            margin-bottom: 12px;
         }
 
         /* شريط التنقل بعد تسجيل الدخول فقط (صفحة الاستهلاك لا تظهر قبل التسجيل) */
@@ -302,7 +294,7 @@
             background: var(--card);
             border: 1px solid var(--accent-2);
             border-radius: 16px;
-            padding: 12px 14px;
+            padding: 11px 14px;
             margin-bottom: 14px;
             display: flex;
             align-items: flex-start;
@@ -348,7 +340,7 @@
             font-size: 0.96rem;
             font-weight: 900;
             color: var(--accent);
-            margin-bottom: 6px;
+            margin-bottom: 5px;
         }
 
         .box-desc {
@@ -448,7 +440,7 @@
             border-color: var(--accent);
         }
 
-        /* إشعار وشاشة نجاح الدخول للانتقال إلى صفحة الاستهلاك */
+        /* إشعار وشاشة نجاح الدخول للانتقال لصفحة الاستهلاك */
         .success-card {
             background: var(--card);
             border: 1.5px solid var(--accent-2);
@@ -759,7 +751,7 @@
         .modal-bg {
             position: fixed;
             inset: 0;
-            background: rgba(2, 6, 23, 0.8);
+            background: rgba(2, 6, 23, 0.82);
             backdrop-filter: blur(6px);
             display: none;
             align-items: center;
@@ -858,28 +850,26 @@
 </head>
 <body>
     <div class="container">
-        <!-- مبدل الألوان: ملعب - ليلي - نهاري - نيون -->
-        <div class="theme-bar">
-            <button type="button" id="t-stadium" class="t-btn active" onclick="HaramNet.setTheme('stadium')">⚽ ملعب</button>
-            <button type="button" id="t-night-gold" class="t-btn" onclick="HaramNet.setTheme('night-gold')">🌙 ليلي</button>
-            <button type="button" id="t-day-bright" class="t-btn" onclick="HaramNet.setTheme('day-bright')">☀️ نهاري</button>
-            <button type="button" id="t-night-neon" class="t-btn" onclick="HaramNet.setTheme('night-neon')">⚡ نيون</button>
+        <!-- زر تبديل الألوان في الركن -->
+        <div class="corner-row">
+            <button type="button" class="corner-theme-btn" onclick="HaramNet.cycleTheme()">
+                <span id="themeBadgeIcon">🖤</span>
+                <span id="themeBadgeName">اللون: ليلي أسود</span>
+            </button>
         </div>
 
-        <!-- الهيدر والشعار المنسق بالعربي والإنجليزي -->
-        <div class="header">
-            <div class="brand-logo-wrap">
+        <!-- اسم الشبكة والشعار في منتصف الصفحة -->
+        <div class="center-brand">
+            <div class="center-logo">
                 <svg viewBox="0 0 24 24">
                     <path d="M12 2L1.5 19.5h21L12 2zm0 5.4l6.2 10.6H5.8L12 7.4z"/>
                 </svg>
             </div>
-            <div class="brand-text-box">
-                <div class="brand-ar-title">الهرم نت</div>
-                <div class="brand-en-sub">AL-HARAM NET</div>
-                <div class="brand-tagline">شبكة الإنترنت اللاسلكي</div>
-                <div id="onlinePill" class="live-pill">
-                    <span class="dot"></span> متصل الآن
-                </div>
+            <div class="center-ar">الهرم نت</div>
+            <div class="center-en">AL-HARAM NET</div>
+            <div class="center-sub">شبكة الإنترنت اللاسلكي</div>
+            <div id="onlinePill" class="live-pill">
+                <span class="dot"></span> متصل الآن
             </div>
         </div>
 
@@ -891,11 +881,16 @@
 
         <!-- ==================== 1. صفحة تسجيل الدخول ==================== -->
         <div id="page-login" class="page-view active">
-            <!-- شريط ترحيب وشكر وعروض قريبة -->
-            <div class="welcome-ribbon">
-                <span class="ribbon-badge">أهلاً بكم • شبكة جديدة</span>
-                <h2>مرحباً بكم في شبكة الهرم نت ونشكركم على ثقتكم</h2>
-                <p>نعتز بانضمامكم إلينا في انطلاقة الشبكة الجديدة، وترقبوا عروضاً ومزايا وباقات مميزة قريباً جداً.</p>
+            <!-- شريط متحرك للشكر والترحيب والعروض القريبة -->
+            <div class="marquee-box">
+                <div class="marquee-track">
+                    مرحباً بكم في شبكة الهرم نت • نشكركم على ثقتكم وانضمامكم إلينا في انطلاقة الشبكة الجديدة • ترقبوا عروضاً ومزايا حصرية قريباً جداً
+                </div>
+            </div>
+
+            <!-- آية قرآنية مباشرة تحت الشريط المتحرك -->
+            <div class="quran-under-ticker">
+                ﴿ وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنصِتُوا لَعَلَّكُمْ تُرْحَمُونَ ﴾
             </div>
 
             <!-- إشعار قابل للإزالة -->
@@ -949,8 +944,8 @@
                 <p>
                     شكراً لاختيارك شبكة الهرم نت، والرجاء استخدام الشبكة بما يرضي الله عز وجل.
                 </p>
-                <div class="transfer-alert-box" id="transferNoticeText">
-                    🔔 إشعار الانتقال: سيتم نقلك الآن إلى صفحة الاستهلاك تلقائياً...
+                <div class="transfer-alert-box">
+                    🔔 إشعار الانتقال: جاري تحويلك الآن إلى صفحة الاستهلاك...
                 </div>
                 <button type="button" class="btn-accent" onclick="HaramNet.showPage('status')">الانتقال إلى صفحة الاستهلاك الآن</button>
             </div>
@@ -1153,6 +1148,14 @@
             waPhone: "967770000000",
             chosenPackage: "الباقة (1): 300 ميجا — 100 ريال • يومين",
             autoRedirectTimer: null,
+            themeIndex: 0,
+
+            themes: [
+                { key: "night-black", icon: "🖤", label: "اللون: ليلي أسود" },
+                { key: "stadium", icon: "⚽", label: "اللون: ملعب" },
+                { key: "day-bright", icon: "☀️", label: "اللون: نهاري" },
+                { key: "night-neon", icon: "⚡", label: "اللون: ليلي نيون" }
+            ],
 
             plans: [
                 { num: 1, data: "300 ميجا", price: "100 ريال", dur: "يومين" },
@@ -1171,11 +1174,12 @@
                 this.renderPlans();
             },
 
-            setTheme(themeName) {
-                document.documentElement.setAttribute("data-theme", themeName);
-                document.querySelectorAll(".t-btn").forEach(btn => btn.classList.remove("active"));
-                const activeBtn = document.getElementById("t-" + themeName);
-                if (activeBtn) activeBtn.classList.add("active");
+            cycleTheme() {
+                this.themeIndex = (this.themeIndex + 1) % this.themes.length;
+                const current = this.themes[this.themeIndex];
+                document.documentElement.setAttribute("data-theme", current.key);
+                document.getElementById("themeBadgeIcon").textContent = current.icon;
+                document.getElementById("themeBadgeName").textContent = current.label;
             },
 
             renderPlans() {
