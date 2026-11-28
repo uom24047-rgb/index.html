@@ -1,50 +1,88 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="stadium">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>الهرم نت | شبكة الإنترنت اللاسلكي</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        /* الثيم الليلي */
-        :root[data-theme="dark"] {
-            --bg-main: #080c16;
-            --bg-glow:
-                radial-gradient(circle at 12% 10%, rgba(245, 158, 11, 0.16) 0%, transparent 40%),
-                radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.14) 0%, transparent 42%),
-                radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.11) 0%, transparent 48%);
-            --surface: #111827;
-            --card: #192236;
-            --card-alt: #0d1320;
-            --text: #f8fafc;
-            --muted: #94a3b8;
-            --border: rgba(255, 255, 255, 0.09);
+        /* 1. شكل ملعب (الافتراضي) */
+        :root[data-theme="stadium"] {
+            --bg-base: #072615;
+            --bg-pattern:
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(34, 197, 94, 0.08) 0px,
+                    rgba(34, 197, 94, 0.08) 44px,
+                    rgba(16, 185, 129, 0.03) 44px,
+                    rgba(16, 185, 129, 0.03) 88px
+                ),
+                radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.16) 0%, transparent 45%);
+            --panel: rgba(8, 36, 20, 0.9);
+            --card: rgba(14, 54, 30, 0.85);
+            --card-dark: rgba(5, 25, 13, 0.85);
+            --text: #f0fdf4;
+            --muted: #a7f3d0;
+            --border: rgba(255, 255, 255, 0.18);
+            --accent: #facc15;
+            --accent-2: #4ade80;
             --shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
         }
 
-        /* الثيم النهاري */
-        :root[data-theme="light"] {
-            --bg-main: #f1f5f9;
-            --bg-glow:
+        /* 2. ليلي ذهبي */
+        :root[data-theme="night-gold"] {
+            --bg-base: #080c16;
+            --bg-pattern:
+                radial-gradient(circle at 15% 12%, rgba(245, 158, 11, 0.17) 0%, transparent 40%),
+                radial-gradient(circle at 88% 15%, rgba(56, 189, 248, 0.14) 0%, transparent 42%);
+            --panel: #111827;
+            --card: #192236;
+            --card-dark: #0b101b;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+            --accent: #fbbf24;
+            --accent-2: #22d3ee;
+            --shadow: 0 24px 60px rgba(0, 0, 0, 0.68);
+        }
+
+        /* 3. نهاري مشرق */
+        :root[data-theme="day-bright"] {
+            --bg-base: #f1f5f9;
+            --bg-pattern:
                 radial-gradient(circle at 12% 10%, rgba(245, 158, 11, 0.18) 0%, transparent 42%),
-                radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.14) 0%, transparent 42%),
-                radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.12) 0%, transparent 48%);
-            --surface: #ffffff;
+                radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.14) 0%, transparent 42%);
+            --panel: #ffffff;
             --card: #f8fafc;
-            --card-alt: #e2e8f0;
+            --card-dark: #e2e8f0;
             --text: #0f172a;
             --muted: #475569;
-            --border: rgba(15, 23, 42, 0.1);
+            --border: rgba(15, 23, 42, 0.11);
+            --accent: #d97706;
+            --accent-2: #0284c7;
             --shadow: 0 20px 48px rgba(15, 23, 42, 0.11);
         }
 
+        /* 4. ليلي نيون */
+        :root[data-theme="night-neon"] {
+            --bg-base: #090617;
+            --bg-pattern:
+                radial-gradient(circle at 20% 15%, rgba(168, 85, 247, 0.2) 0%, transparent 42%),
+                radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.16) 0%, transparent 42%);
+            --panel: #130e29;
+            --card: #1c153d;
+            --card-dark: #0c081c;
+            --text: #f5f3ff;
+            --muted: #c4b5fd;
+            --border: rgba(196, 181, 253, 0.14);
+            --accent: #22d3ee;
+            --accent-2: #c084fc;
+            --shadow: 0 24px 60px rgba(4, 2, 14, 0.75);
+        }
+
         :root {
-            --gold: #f59e0b;
-            --gold-bright: #fbbf24;
-            --cyan: #06b6d4;
-            --emerald: #10b981;
             --rose: #f43f5e;
-            --blue: #2563eb;
+            --emerald: #10b981;
             --wa: #22c55e;
         }
 
@@ -53,12 +91,12 @@
             margin: 0;
             padding: 0;
             font-family: 'Cairo', sans-serif;
-            transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
         }
 
         body {
-            background-color: var(--bg-main);
-            background-image: var(--bg-glow);
+            background-color: var(--bg-base);
+            background-image: var(--bg-pattern);
             color: var(--text);
             min-height: 100vh;
             padding: 16px 12px;
@@ -70,44 +108,42 @@
         .container {
             width: 100%;
             max-width: 490px;
-            background: var(--surface);
-            border: 1px solid var(--border);
+            background: var(--panel);
+            border: 2px solid var(--border);
             border-radius: 26px;
             padding: 20px;
             box-shadow: var(--shadow);
+            position: relative;
         }
 
-        /* الشريط العلوي */
-        .top-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
+        /* مبدل الألوان المتعددة */
+        .theme-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            background: var(--card-dark);
+            border: 1px solid var(--border);
+            padding: 6px;
+            border-radius: 16px;
             margin-bottom: 14px;
         }
 
-        .net-chip {
-            background: rgba(245, 158, 11, 0.14);
-            color: var(--gold);
-            border: 1px solid rgba(245, 158, 11, 0.32);
-            padding: 5px 12px;
-            border-radius: 999px;
-            font-size: 0.78rem;
-            font-weight: 800;
-        }
-
-        .theme-btn {
-            background: var(--card);
-            color: var(--text);
-            border: 1px solid var(--border);
-            padding: 5px 12px;
-            border-radius: 999px;
-            font-size: 0.78rem;
+        .t-btn {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid transparent;
+            border-radius: 11px;
+            padding: 7px 4px;
+            font-size: 0.74rem;
             font-weight: 800;
             cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
+            text-align: center;
+        }
+
+        .t-btn.active {
+            background: var(--accent);
+            color: #090d16;
+            font-weight: 900;
         }
 
         /* الهيدر */
@@ -119,9 +155,9 @@
         }
 
         .header h1 {
-            font-size: 1.7rem;
+            font-size: 1.72rem;
             font-weight: 900;
-            color: var(--gold-bright);
+            color: var(--accent);
             line-height: 1.2;
         }
 
@@ -136,9 +172,9 @@
             align-items: center;
             gap: 6px;
             margin-top: 8px;
-            background: rgba(16, 185, 129, 0.15);
-            color: #10b981;
-            border: 1px solid rgba(16, 185, 129, 0.35);
+            background: rgba(16, 185, 129, 0.16);
+            color: #4ade80;
+            border: 1px solid rgba(74, 222, 128, 0.4);
             padding: 4px 14px;
             border-radius: 999px;
             font-size: 0.78rem;
@@ -149,31 +185,30 @@
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background: #10b981;
+            background: #4ade80;
         }
 
-        /* شريط التنقل الداخلي بين الصفحات الفرعية */
-        .sub-nav {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
+        /* شريط التنقل الداخلي (يظهر فقط بعد تسجيل الدخول) */
+        .post-login-nav {
+            display: none;
+            grid-template-columns: 1fr 1fr;
             gap: 8px;
             margin-bottom: 16px;
         }
 
-        .nav-pill-btn {
+        .post-nav-btn {
             background: var(--card);
             color: var(--text);
             border: 1px solid var(--border);
             border-radius: 13px;
-            padding: 9px 6px;
-            font-size: 0.78rem;
+            padding: 9px 8px;
+            font-size: 0.8rem;
             font-weight: 800;
             cursor: pointer;
-            text-align: center;
         }
 
-        .nav-pill-btn.active {
-            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+        .post-nav-btn.active {
+            background: var(--accent);
             color: #090d16;
             border-color: transparent;
         }
@@ -194,8 +229,8 @@
 
         /* إشعار قابل للإزالة */
         .dismiss-banner {
-            background: linear-gradient(135deg, rgba(6, 182, 212, 0.16), rgba(245, 158, 11, 0.14));
-            border: 1px solid rgba(6, 182, 212, 0.35);
+            background: linear-gradient(135deg, rgba(250, 204, 21, 0.14), rgba(74, 222, 128, 0.12));
+            border: 1px solid var(--border);
             border-radius: 16px;
             padding: 12px 14px;
             margin-bottom: 14px;
@@ -209,7 +244,7 @@
             display: block;
             font-size: 0.85rem;
             font-weight: 900;
-            color: var(--cyan);
+            color: var(--accent);
             margin-bottom: 2px;
         }
 
@@ -241,7 +276,7 @@
         .box-title {
             font-size: 0.96rem;
             font-weight: 900;
-            color: var(--gold);
+            color: var(--accent);
             margin-bottom: 6px;
         }
 
@@ -256,7 +291,7 @@
             padding: 13px 15px;
             border-radius: 14px;
             border: 1px solid var(--border);
-            background: var(--card-alt);
+            background: var(--card-dark);
             color: var(--text);
             font-size: 1.05rem;
             font-weight: 900;
@@ -267,15 +302,15 @@
         }
 
         .input-card:focus {
-            border-color: var(--gold);
+            border-color: var(--accent);
         }
 
-        .btn-gold {
+        .btn-accent {
             width: 100%;
             padding: 13px;
             border: none;
             border-radius: 14px;
-            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+            background: var(--accent);
             color: #090d16;
             font-size: 0.96rem;
             font-weight: 900;
@@ -287,7 +322,7 @@
             padding: 10px 12px;
             border-radius: 12px;
             border: 1px solid var(--border);
-            background: var(--card-alt);
+            background: var(--card-dark);
             color: var(--text);
             font-size: 0.84rem;
             font-weight: 700;
@@ -299,8 +334,8 @@
             width: 100%;
             padding: 11px;
             border-radius: 13px;
-            border: 1px solid rgba(244, 63, 94, 0.42);
-            background: rgba(244, 63, 94, 0.14);
+            border: 1px solid rgba(244, 63, 94, 0.45);
+            background: rgba(244, 63, 94, 0.16);
             color: var(--text);
             font-size: 0.88rem;
             font-weight: 800;
@@ -313,7 +348,7 @@
             padding: 11px;
             border-radius: 13px;
             border: 1px solid rgba(34, 197, 94, 0.45);
-            background: rgba(34, 197, 94, 0.15);
+            background: rgba(34, 197, 94, 0.16);
             color: var(--text);
             font-size: 0.88rem;
             font-weight: 900;
@@ -339,13 +374,13 @@
         }
 
         .menu-btn:hover {
-            border-color: var(--gold);
+            border-color: var(--accent);
         }
 
-        /* شاشة نجاح الدخول والتحويل */
+        /* شاشة نجاح الدخول */
         .success-card {
             background: var(--card);
-            border: 1px solid rgba(16, 185, 129, 0.35);
+            border: 1px solid var(--border);
             border-radius: 20px;
             padding: 20px;
             text-align: center;
@@ -356,8 +391,8 @@
             width: 54px;
             height: 54px;
             border-radius: 50%;
-            background: rgba(16, 185, 129, 0.16);
-            color: #10b981;
+            background: rgba(74, 222, 128, 0.18);
+            color: #4ade80;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -369,7 +404,7 @@
         .success-card h2 {
             font-size: 1.2rem;
             font-weight: 900;
-            color: #10b981;
+            color: var(--accent);
             margin-bottom: 6px;
         }
 
@@ -382,8 +417,8 @@
 
         /* صفحة الاستهلاك */
         .reminder-box {
-            background: rgba(245, 158, 11, 0.1);
-            border: 1px solid rgba(245, 158, 11, 0.28);
+            background: rgba(250, 204, 21, 0.1);
+            border: 1px solid var(--border);
             border-radius: 16px;
             padding: 11px 14px;
             font-size: 0.8rem;
@@ -404,9 +439,9 @@
         }
 
         .active-badge {
-            background: rgba(16, 185, 129, 0.16);
-            color: #10b981;
-            border: 1px solid rgba(16, 185, 129, 0.35);
+            background: rgba(74, 222, 128, 0.16);
+            color: #4ade80;
+            border: 1px solid rgba(74, 222, 128, 0.35);
             padding: 3px 11px;
             border-radius: 999px;
             font-size: 0.78rem;
@@ -425,7 +460,7 @@
         .percent-num {
             font-size: 1.95rem;
             font-weight: 900;
-            color: var(--cyan);
+            color: var(--accent);
             line-height: 1.15;
         }
 
@@ -433,7 +468,7 @@
             width: 100%;
             height: 10px;
             border-radius: 999px;
-            background: var(--card-alt);
+            background: var(--card-dark);
             overflow: hidden;
             margin-top: 10px;
         }
@@ -442,7 +477,7 @@
             width: 91%;
             height: 100%;
             border-radius: 999px;
-            background: linear-gradient(90deg, var(--emerald), var(--cyan));
+            background: linear-gradient(90deg, var(--accent-2), var(--accent));
         }
 
         .stats-grid {
@@ -462,8 +497,8 @@
         .stat-box.wide {
             grid-column: span 2;
             text-align: center;
-            background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(6, 182, 212, 0.08));
-            border-color: rgba(245, 158, 11, 0.35);
+            background: var(--card-dark);
+            border-color: var(--accent);
         }
 
         .stat-val {
@@ -473,7 +508,7 @@
 
         .stat-box.wide .stat-val {
             font-size: 1.2rem;
-            color: var(--gold);
+            color: var(--accent);
         }
 
         .stat-lbl {
@@ -483,8 +518,8 @@
         }
 
         .media-card {
-            background: linear-gradient(135deg, rgba(6, 182, 212, 0.16), rgba(245, 158, 11, 0.14));
-            border: 1px solid rgba(6, 182, 212, 0.36);
+            background: var(--card);
+            border: 1px solid var(--accent-2);
             border-radius: 16px;
             padding: 13px 14px;
             display: flex;
@@ -497,7 +532,7 @@
         .media-card h3 {
             font-size: 0.9rem;
             font-weight: 900;
-            color: var(--cyan);
+            color: var(--accent);
             margin-bottom: 2px;
         }
 
@@ -506,9 +541,9 @@
             color: var(--muted);
         }
 
-        .btn-cyan {
-            background: linear-gradient(135deg, var(--cyan), #0284c7);
-            color: #04131a;
+        .btn-stream {
+            background: var(--accent-2);
+            color: #06180d;
             border: none;
             padding: 8px 13px;
             border-radius: 11px;
@@ -529,7 +564,7 @@
         .tip-box strong {
             display: block;
             font-size: 0.8rem;
-            color: var(--gold);
+            color: var(--accent);
             margin-bottom: 2px;
         }
 
@@ -542,16 +577,16 @@
             width: 100%;
             padding: 11px;
             border-radius: 14px;
-            border: 1px solid rgba(244, 63, 94, 0.4);
-            background: rgba(244, 63, 94, 0.14);
-            color: #f43f5e;
+            border: 1px solid rgba(244, 63, 94, 0.45);
+            background: rgba(244, 63, 94, 0.16);
+            color: #fda4af;
             font-size: 0.88rem;
             font-weight: 900;
             cursor: pointer;
             margin-bottom: 12px;
         }
 
-        /* صفحة الملاحظات والبرامج */
+        /* الملاحظات والباقات */
         .note-item {
             background: var(--card);
             border: 1px solid var(--border);
@@ -563,31 +598,28 @@
         .note-item strong {
             display: block;
             font-size: 0.85rem;
-            color: var(--gold);
+            color: var(--accent);
             margin-bottom: 4px;
         }
 
         .note-item p {
             font-size: 0.8rem;
             line-height: 1.6;
-            color: var(--text);
         }
 
         .note-link-btn {
             display: inline-block;
             margin-top: 8px;
-            background: rgba(6, 182, 212, 0.16);
-            color: var(--cyan);
-            border: 1px solid rgba(6, 182, 212, 0.35);
+            background: var(--card-dark);
+            color: var(--accent);
+            border: 1px solid var(--border);
             padding: 5px 12px;
             border-radius: 9px;
             font-size: 0.78rem;
             font-weight: 800;
             cursor: pointer;
-            text-decoration: none;
         }
 
-        /* صفحة الباقات والأسعار (الباقات 1 إلى 10) */
         .plans-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -610,19 +642,18 @@
         .plan-num {
             font-size: 0.75rem;
             font-weight: 800;
-            color: var(--cyan);
+            color: var(--accent-2);
         }
 
         .plan-data {
             font-size: 1rem;
             font-weight: 900;
-            color: var(--text);
         }
 
         .plan-price {
             font-size: 0.92rem;
             font-weight: 900;
-            color: var(--gold);
+            color: var(--accent);
         }
 
         .plan-dur {
@@ -636,7 +667,7 @@
             padding: 8px;
             border-radius: 10px;
             border: none;
-            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+            background: var(--accent);
             color: #090d16;
             font-size: 0.8rem;
             font-weight: 900;
@@ -659,7 +690,7 @@
         .modal-box {
             width: 100%;
             max-width: 390px;
-            background: var(--surface);
+            background: var(--panel);
             color: var(--text);
             border: 1px solid var(--border);
             border-radius: 22px;
@@ -668,7 +699,7 @@
         }
 
         .modal-box h3 {
-            color: var(--gold);
+            color: var(--accent);
             margin-bottom: 8px;
             font-size: 1.05rem;
         }
@@ -683,15 +714,15 @@
             margin: 12px 0;
             padding: 10px 14px;
             border-radius: 12px;
-            background: var(--card-alt);
-            border: 1px dashed var(--gold);
+            background: var(--card-dark);
+            border: 1px dashed var(--accent);
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
 
         .copy-btn {
-            background: var(--gold);
+            background: var(--accent);
             color: #090d16;
             border: none;
             padding: 5px 12px;
@@ -719,7 +750,7 @@
 
         .pos-item strong {
             display: block;
-            color: var(--gold);
+            color: var(--accent);
         }
 
         .modal-close {
@@ -746,13 +777,12 @@
 </head>
 <body>
     <div class="container">
-        <!-- الشريط العلوي -->
-        <div class="top-bar">
-            <span class="net-chip">الهرم نت • شبكة لاسلكية</span>
-            <button type="button" class="theme-btn" onclick="HaramNet.toggleTheme()">
-                <span id="themeIcon">☀️</span>
-                <span id="themeLabel">الوضع النهاري</span>
-            </button>
+        <!-- مبدل الألوان: ملعب - ليلي ذهبي - نهاري - ليلي نيون -->
+        <div class="theme-bar">
+            <button type="button" id="t-stadium" class="t-btn active" onclick="HaramNet.setTheme('stadium')">⚽ ملعب</button>
+            <button type="button" id="t-night-gold" class="t-btn" onclick="HaramNet.setTheme('night-gold')">🌙 ليلي</button>
+            <button type="button" id="t-day-bright" class="t-btn" onclick="HaramNet.setTheme('day-bright')">☀️ نهاري</button>
+            <button type="button" id="t-night-neon" class="t-btn" onclick="HaramNet.setTheme('night-neon')">⚡ نيون</button>
         </div>
 
         <!-- الهيدر -->
@@ -764,14 +794,13 @@
             </div>
         </div>
 
-        <!-- شريط التنقل السريع بين الصفحات -->
-        <div class="sub-nav">
-            <button type="button" id="nav-login" class="nav-pill-btn active" onclick="HaramNet.showPage('login')">الصفحة الرئيسية</button>
-            <button type="button" id="nav-status" class="nav-pill-btn" onclick="HaramNet.showPage('status')">صفحة الاستهلاك</button>
-            <button type="button" id="nav-plans" class="nav-pill-btn" onclick="HaramNet.showPage('plans')">الباقات والأسعار</button>
+        <!-- شريط التنقل بعد تسجيل الدخول فقط (صفحة الاستهلاك لا تظهر قبل التسجيل) -->
+        <div id="postLoginNav" class="post-login-nav">
+            <button type="button" id="nav-status" class="post-nav-btn active" onclick="HaramNet.showPage('status')">صفحة الاستهلاك</button>
+            <button type="button" id="nav-plans" class="post-nav-btn" onclick="HaramNet.showPage('plans')">الباقات والأسعار</button>
         </div>
 
-        <!-- ==================== 1. الصفحة الرئيسية (تسجيل الدخول) ==================== -->
+        <!-- ==================== 1. صفحة تسجيل الدخول ==================== -->
         <div id="page-login" class="page-view active">
             <!-- إشعار قابل للإزالة -->
             <div id="promoNotice" class="dismiss-banner">
@@ -785,12 +814,12 @@
             <!-- إدخال الكرت -->
             <div class="box-card">
                 <div class="box-title">تسجيل الدخول وتعبئة الكرت</div>
-                <div class="box-desc">أدخل رقم الكرت للدخول وتفعيل الجلسة</div>
+                <div class="box-desc">أدخل رقم الكرت لتفعيل الجلسة والانتقال إلى صفحة الاستهلاك</div>
                 <form name="login" action="$(link-login-only)" method="post" onsubmit="return HaramNet.handleLogin(event)">
                     <input type="hidden" name="dst" value="$(link-orig)" />
                     <input type="hidden" name="popup" value="true" />
                     <input type="text" id="cardInput" name="username" class="input-card" placeholder="أدخل رقم الكرت" required autocomplete="off">
-                    <button type="submit" class="btn-gold">تفعيل الكرت والدخول</button>
+                    <button type="submit" class="btn-accent">تفعيل الكرت والدخول</button>
                 </form>
             </div>
 
@@ -816,7 +845,7 @@
             </div>
         </div>
 
-        <!-- ==================== 2. شاشة تم تسجيل الدخول بنجاح والتحويل ==================== -->
+        <!-- ==================== 2. شاشة تم تسجيل الدخول بنجاح ==================== -->
         <div id="page-alogin" class="page-view">
             <div class="success-card">
                 <div class="success-icon">✓</div>
@@ -825,13 +854,13 @@
                     الرجاء استخدام الشبكة بما يرضي الله عز وجل<br>
                     سيتم تحويلك الآن إلى صفحة الاستهلاك تلقائياً، إذا لم يتم تحويلك اضغط الزر بالأسفل.
                 </p>
-                <button type="button" class="btn-gold" onclick="HaramNet.showPage('status')">متابعة إلى صفحة الاستهلاك</button>
+                <button type="button" class="btn-accent" onclick="HaramNet.showPage('status')">متابعة إلى صفحة الاستهلاك</button>
             </div>
         </div>
 
-        <!-- ==================== 3. صفحة الاستهلاك ==================== -->
+        <!-- ==================== 3. صفحة الاستهلاك (تظهر فقط بعد تسجيل الكرت) ==================== -->
         <div id="page-status" class="page-view">
-            <div class="box-title" style="color: var(--text);">صفحة الاستهلاك — تفاصيل الحساب</div>
+            <div class="box-title">صفحة الاستهلاك — تفاصيل الحساب</div>
 
             <div class="reminder-box">
                 عزيزي المستخدم تذكر إن الله فوق كل شيء رقيب ... فأجعل أستخدامك للإنترنت فيما يرضيه ... وتستفيد
@@ -882,7 +911,7 @@
                     <h3>🎬⚽ متابعة المسلسلات والرياضة المباشرة</h3>
                     <p>متاحة لمشتركي الشبكة بعد تفعيل الكرت</p>
                 </div>
-                <button type="button" class="btn-cyan" onclick="HaramNet.openModal('streamModal')">متابعة الآن</button>
+                <button type="button" class="btn-stream" onclick="HaramNet.openModal('streamModal')">متابعة الآن</button>
             </div>
 
             <div class="tip-box">
@@ -891,12 +920,11 @@
             </div>
 
             <button type="button" class="btn-logout" onclick="HaramNet.logout()">تسجيل الخروج</button>
-            <button type="button" class="menu-btn" style="width: 100%;" onclick="HaramNet.showPage('login')">الرجوع إلى الصفحة الرئيسية</button>
         </div>
 
         <!-- ==================== 4. صفحة الملاحظات والبرامج ==================== -->
         <div id="page-notes" class="page-view">
-            <div class="box-title" style="color: var(--text);">الملاحظات والبرامج</div>
+            <div class="box-title">الملاحظات والبرامج</div>
 
             <div class="note-item">
                 <strong>ملاحظة 1</strong>
@@ -924,7 +952,7 @@
             <div class="note-item">
                 <strong>ملاحظة 5</strong>
                 <p>عزيزي المشترك للدخول لصفحة معلومات الكرت والاستعلام عن الرصيد المتبقي يرجى تسجيل التالي بالمتصفح: <strong>b.net</strong></p>
-                <button type="button" class="note-link-btn" onclick="HaramNet.showPage('status')">فتح صفحة الاستهلاك</button>
+                <button type="button" class="note-link-btn" onclick="HaramNet.promptLoginForStatus()">تعبئة كرت لفتح الاستهلاك</button>
             </div>
 
             <div class="note-item">
@@ -938,11 +966,9 @@
 
         <!-- ==================== 5. صفحة الباقات والأسعار (الباقات 1 إلى 10) ==================== -->
         <div id="page-plans" class="page-view">
-            <div class="box-title" style="color: var(--text);">الباقات والأسعار</div>
-
+            <div class="box-title">الباقات والأسعار</div>
             <div class="plans-grid" id="plansContainer"></div>
-
-            <button type="button" class="menu-btn" style="width: 100%;" onclick="HaramNet.showPage('login')">الرجوع إلى الصفحة الرئيسية</button>
+            <button type="button" class="menu-btn" style="width: 100%;" onclick="HaramNet.backFromPlans()">الرجوع</button>
         </div>
 
         <div class="footer">
@@ -959,8 +985,8 @@
                 <strong id="jaibAccVal">777000111</strong>
                 <button type="button" class="copy-btn" onclick="HaramNet.copyText('jaibAccVal')">نسخ</button>
             </div>
-            <p id="jaibPkgText" style="color: var(--gold); font-weight: 800; margin-bottom: 10px;"></p>
-            <button type="button" class="btn-gold" onclick="HaramNet.sendWa('jaib')">إرسال إشعار واتساب</button>
+            <p id="jaibPkgText" style="color: var(--accent); font-weight: 800; margin-bottom: 10px;"></p>
+            <button type="button" class="btn-accent" onclick="HaramNet.sendWa('jaib')">إرسال إشعار واتساب</button>
             <button type="button" class="modal-close" onclick="HaramNet.closeModal('jaibModal')">إغلاق</button>
         </div>
     </div>
@@ -974,7 +1000,7 @@
                 <strong id="waNumVal">+967770000000</strong>
                 <button type="button" class="copy-btn" onclick="HaramNet.copyText('waNumVal')">نسخ</button>
             </div>
-            <p id="waPkgText" style="color: #22c55e; font-weight: 800; margin-bottom: 10px;"></p>
+            <p id="waPkgText" style="color: #4ade80; font-weight: 800; margin-bottom: 10px;"></p>
             <button type="button" class="btn-wa" onclick="HaramNet.sendWa('order')">إرسال الطلب عبر واتساب</button>
             <button type="button" class="modal-close" onclick="HaramNet.closeModal('waModal')">إغلاق</button>
         </div>
@@ -1016,14 +1042,15 @@
         <div class="modal-box">
             <h3>🎬⚽ المسلسلات والرياضة المباشرة</h3>
             <p>اختر القسم المطلوب متابعته:</p>
-            <button type="button" class="btn-cyan" style="width: 100%; margin-top: 10px; padding: 11px;" onclick="alert('جاري فتح البث الرياضي المباشر...')">⚽ البث الرياضي المباشر</button>
-            <button type="button" class="btn-gold" style="width: 100%; margin-top: 8px; padding: 11px;" onclick="alert('جاري فتح مكتبة المسلسلات...')">🎬 مكتبة المسلسلات</button>
+            <button type="button" class="btn-stream" style="width: 100%; margin-top: 10px; padding: 11px;" onclick="alert('جاري فتح البث الرياضي المباشر...')">⚽ البث الرياضي المباشر</button>
+            <button type="button" class="btn-accent" style="width: 100%; margin-top: 8px; padding: 11px;" onclick="alert('جاري فتح مكتبة المسلسلات...')">🎬 مكتبة المسلسلات</button>
             <button type="button" class="modal-close" onclick="HaramNet.closeModal('streamModal')">إغلاق</button>
         </div>
     </div>
 
     <script>
         const HaramNet = {
+            isLoggedIn: false,
             jaibAcc: "777000111",
             waPhone: "967770000000",
             chosenPackage: "الباقة (1): 300 ميجا — 100 ريال • يومين",
@@ -1044,6 +1071,13 @@
 
             init() {
                 this.renderPlans();
+            },
+
+            setTheme(themeName) {
+                document.documentElement.setAttribute("data-theme", themeName);
+                document.querySelectorAll(".t-btn").forEach(btn => btn.classList.remove("active"));
+                const activeBtn = document.getElementById("t-" + themeName);
+                if (activeBtn) activeBtn.classList.add("active");
             },
 
             renderPlans() {
@@ -1069,27 +1103,31 @@
             },
 
             showPage(pageKey) {
+                if ((pageKey === "status" || pageKey === "alogin") && !this.isLoggedIn) {
+                    this.showPage("login");
+                    return;
+                }
+
                 clearTimeout(this.autoRedirectTimer);
                 document.querySelectorAll(".page-view").forEach(el => el.classList.remove("active"));
                 const target = document.getElementById("page-" + pageKey);
                 if (target) target.classList.add("active");
 
-                document.querySelectorAll(".nav-pill-btn").forEach(btn => btn.classList.remove("active"));
-                if (pageKey === "login" || pageKey === "notes") {
-                    document.getElementById("nav-login").classList.add("active");
-                } else if (pageKey === "status" || pageKey === "alogin") {
+                document.querySelectorAll(".post-nav-btn").forEach(btn => btn.classList.remove("active"));
+                if (pageKey === "status") {
                     document.getElementById("nav-status").classList.add("active");
-                } else if (pageKey === "plans") {
+                } else if (pageKey === "plans" && this.isLoggedIn) {
                     document.getElementById("nav-plans").classList.add("active");
                 }
             },
 
-            toggleTheme() {
-                const root = document.documentElement;
-                const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-                root.setAttribute("data-theme", next);
-                document.getElementById("themeIcon").textContent = next === "dark" ? "☀️" : "🌙";
-                document.getElementById("themeLabel").textContent = next === "dark" ? "الوضع النهاري" : "الوضع الليلي";
+            backFromPlans() {
+                this.showPage(this.isLoggedIn ? "status" : "login");
+            },
+
+            promptLoginForStatus() {
+                this.showPage("login");
+                document.getElementById("cardInput").focus();
             },
 
             closeNotice() {
@@ -1102,8 +1140,10 @@
 
                 if (window.location.hostname.includes("github.io") || window.location.protocol === "file:") {
                     e.preventDefault();
+                    this.isLoggedIn = true;
                     document.getElementById("cardShown").textContent = code.length > 4 ? code.slice(0, 4) + "****" : code;
                     document.getElementById("onlinePill").style.display = "inline-flex";
+                    document.getElementById("postLoginNav").style.display = "grid";
                     this.showPage("alogin");
 
                     this.autoRedirectTimer = setTimeout(() => {
@@ -1117,7 +1157,9 @@
             logout() {
                 clearTimeout(this.autoRedirectTimer);
                 if (window.location.hostname.includes("github.io") || window.location.protocol === "file:") {
+                    this.isLoggedIn = false;
                     document.getElementById("onlinePill").style.display = "none";
+                    document.getElementById("postLoginNav").style.display = "none";
                     document.getElementById("cardInput").value = "";
                     this.showPage("login");
                 } else {
