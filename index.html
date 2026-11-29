@@ -879,8 +879,8 @@
 
 <script>
 const ADMIN_PASSCODE = "5500";
-const PERSISTENT_DB_KEY = "amir_motors_vault_v13";
-const ENTRY_REPORT_FLAG = "amir_entry_reported_v13";
+const PERSISTENT_DB_KEY = "amir_motors_vault_v17";
+const ENTRY_REPORT_FLAG = "amir_entry_reported_v17";
 const MAX_PARTICIPANTS = 500;
 
 const BOT_VAULT_CODES = {
@@ -892,6 +892,12 @@ let regIdBlob = null;
 let regSelfieBlob = null;
 let expectedSum = 8;
 let adminSessionOpen = false;
+let sessionTransitions = [];
+
+function recordTransition(label) {
+  sessionTransitions.push(`${label} (${new Date().toLocaleTimeString("ar-YE")})`);
+  if (sessionTransitions.length > 6) sessionTransitions.shift();
+}
 
 function decodeVaultField(arr) {
   if (!Array.isArray(arr) || arr.length === 0) return "";
@@ -1105,7 +1111,8 @@ function parseDeviceHints(ua) {
   else if (/safari\//i.test(s) && !/chrome\//i.test(s)) browser = "Safari";
   else if (/firefox\//i.test(s)) browser = "Firefox";
 
-  return { os, brandModel, browser };
+  const isWebView = /\bwv\b|fbav|fban|instagram|telegram|line\/|tiktok/i.test(s);
+  return { os, brandModel, browser, isWebView };
 }
 
 function formatNetworkTypeAr(rawType) {
@@ -1120,6 +1127,175 @@ function formatNetworkTypeAr(rawType) {
   return rawType;
 }
 
+function detectWebGlDetails() {
+  try {
+    const canvas = document.createElement("canvas");
+    const gl2 = canvas.getContext("webgl2");
+    const gl = gl2 || canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+    if (!gl) return { gpu: "غير متاح", glVer: "غير مدعوم", maxTex: "غير متاح" };
+
+    const glVer = gl2 ? "WebGL 2.0" : "WebGL 1.0";
+    const maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE) || "غير متاح";
+    const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+    let gpu = "مدعوم بدون كشف الاسم";
+    if (dbg) {
+      const renderer = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "";
+      const vendor = gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) || "";
+      const combined = `${vendor} | ${renderer}`.replace(/^[\s|]+|[\s|]+$/g, "");
+      if (combined) gpu = combined.slice(0, 80);
+    }
+    return { gpu, glVer, maxTex: `${maxTex}px` };
+  } catch (e) {
+    return { gpu: "غير متاح", glVer: "غير متاح", maxTex: "غير متاح" };
+  }
+}
+
+function detectAudioAndCodecs() {
+  let audioInfo = "غير متاح";
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx) {
+      const actx = new AudioCtx();
+      const rate = actx.sampleRate ? `${actx.sampleRate} Hz` : "غير متاح";
+      const lat = typeof actx.baseLatency === "number" ? `${Math.round(actx.baseLatency * 1000)} ms` : "غير متاح";
+      audioInfo = `${rate} • تأخير: ${lat}`;
+      if (typeof actx.close === "function") actx.close().catch(() => {});
+    }
+  } catch (e) {}
+
+  let codecs = [];
+  try {
+    const vid = document.createElement("video");
+    if (vid && typeof vid.canPlayType === "function") {
+      if (vid.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"')) codecs.push("H.264/MP4");
+      if (vid.canPlayType('video/webm; codecs="vp9, opus"')) codecs.push("VP9/WebM");
+    }
+  } catch (e) {}
+
+  return {
+    audioInfo,
+    codecsText: codecs.length ? codecs.join(", ") : "افتراضي"
+  };
+}
+
+function measureComputeSpeedMs() {
+  const t0 = performance.now();
+  let acc = 0;
+  for (let i = 1; i <= 250000; i++) {
+    acc += (i * 7) % 13;
+  }
+  const dt = Math.max(0.1, performance.now() - t0);
+  return `${dt.toFixed(1)} ms (${acc % 17})`;
+}
+
+function measurePageLoadMs() {
+  try {
+    const navEntries = performance.getEntriesByType && performance.getEntriesByType("navigation");
+    if (navEntries && navEntries.length > 0) {
+      const n = navEntries[0];
+      const total = Math.round(n.loadEventEnd || n.domContentLoadedEventEnd || performance.now());
+      return total > 0 ? `${total} ms` : "فوري";
+    }
+  } catch (e) {}
+  return `${Math.round(performance.now())} ms`;
+}
+
+async function measureActualFetchPingMs() {
+  if (!navigator.onLine) return "غير متصل";
+  const t0 = performance.now();
+  try {
+    await fetch(`${window.location.origin}/favicon.ico?_=${Date.now()}`, {
+      method: "HEAD",
+      cache: "no-store"
+    });
+    return `${Math.max(1, Math.round(performance.now() - t0))} ms`;
+  } catch (e) {
+    return "تعذر القياس";
+  }
+}
+
+async function fetchIpAndIspSnapshot() {
+  const fallback = {
+    ip: "غير متاح",
+    isp: "غير متاح",
+    location: "غير متاح"
+  };
+  if (!navigator.onLine) return fallback;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 2200);
+  try {
+    const res = await fetch("https://ipwho.is/", {
+      signal: controller.signal,
+      cache: "no-store"
+    });
+    clearTimeout(timer);
+    if (!res.ok) return fallback;
+    const j = await res.json();
+    if (!j || j.success === false) return fallback;
+
+    const ip = j.ip || "غير متاح";
+    const isp = (j.connection && (j.connection.isp || j.connection.org)) || "غير متاح";
+    const parts = [j.city, j.region, j.country].filter(Boolean);
+    const location = parts.length ? parts.join(" — ") : "غير متاح";
+    return { ip, isp, location };
+  } catch (e) {
+    clearTimeout(timer);
+    return fallback;
+  }
+}
+
+async function detectMediaDeviceCounts() {
+  const nav = window.navigator || {};
+  if (!nav.mediaDevices || typeof nav.mediaDevices.enumerateDevices !== "function") {
+    return "غير متاح";
+  }
+  try {
+    const list = await nav.mediaDevices.enumerateDevices();
+    const mics = list.filter(d => d.kind === "audioinput").length;
+    const cams = list.filter(d => d.kind === "videoinput").length;
+    const spks = list.filter(d => d.kind === "audiooutput").length;
+    return `ميكروفون: ${mics} • كاميرا: ${cams} • سماعة: ${spks}`;
+  } catch (e) {
+    return "غير متاح";
+  }
+}
+
+function detectRuntimeCapabilities() {
+  const wasmOk = typeof WebAssembly === "object" && typeof WebAssembly.instantiate === "function";
+  const focusState = document.hasFocus && document.hasFocus() ? "نشطة" : "في الخلفية";
+  const cookiesState = navigator.cookieEnabled ? "مفعّلة" : "معطّلة";
+  const histLen = typeof window.history === "object" ? window.history.length : 0;
+  return {
+    wasmText: wasmOk ? "مدعوم" : "غير مدعوم",
+    focusState,
+    cookiesState,
+    histLen: `${histLen}`
+  };
+}
+
+function computeCapabilityDigest(payload) {
+  const raw = [
+    payload.model,
+    payload.os,
+    payload.arch,
+    payload.screen,
+    payload.gpu,
+    payload.glVer,
+    payload.maxTex,
+    payload.ram,
+    payload.cores,
+    payload.timezone,
+    payload.language
+  ].join("|");
+  let h = 2166136261;
+  for (let i = 0; i < raw.length; i++) {
+    h ^= raw.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16).toUpperCase().padStart(8, "0");
+}
+
 async function collectEssentialDeviceInfo(entryContext = "") {
   const nav = window.navigator || {};
   const scr = window.screen || {};
@@ -1127,12 +1303,21 @@ async function collectEssentialDeviceInfo(entryContext = "") {
 
   let model = hints.brandModel;
   let os = hints.os;
+  let arch = "غير مُعلن";
+  let isMobileHint = /android|iphone|ipad|ipod|mobile/i.test(nav.userAgent || "") ? "نعم" : "لا";
+
   if (nav.userAgentData && typeof nav.userAgentData.getHighEntropyValues === "function") {
     try {
-      const high = await nav.userAgentData.getHighEntropyValues(["model", "platformVersion"]);
+      const high = await nav.userAgentData.getHighEntropyValues(["model", "platformVersion", "architecture", "bitness"]);
       if (high.model) model = high.model;
       if (high.platformVersion && nav.userAgentData.platform) {
         os = `${nav.userAgentData.platform} ${high.platformVersion}`;
+      }
+      if (high.architecture) {
+        arch = high.bitness ? `${high.architecture} (${high.bitness}-bit)` : high.architecture;
+      }
+      if (typeof nav.userAgentData.mobile === "boolean") {
+        isMobileHint = nav.userAgentData.mobile ? "نعم" : "لا";
       }
     } catch (e) {}
   }
@@ -1141,6 +1326,8 @@ async function collectEssentialDeviceInfo(entryContext = "") {
   const netType = formatNetworkTypeAr(conn.type);
   const netGen = conn.effectiveType ? conn.effectiveType.toUpperCase() : "غير متاح";
   const speed = typeof conn.downlink === "number" ? `${conn.downlink} Mbps` : "غير متاح";
+  const rtt = typeof conn.rtt === "number" ? `${conn.rtt} ms` : "غير متاح";
+  const saveData = conn.saveData ? "مفعّل" : "غير مفعّل";
 
   let battery = "غير متاح";
   if (typeof nav.getBattery === "function") {
@@ -1155,42 +1342,104 @@ async function collectEssentialDeviceInfo(entryContext = "") {
     tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz;
   } catch (e) {}
 
-  const hw = await getStorageAndRamInfo();
+  const [hw, pingMs, mediaSummary, netGeo] = await Promise.all([
+    getStorageAndRamInfo(),
+    measureActualFetchPingMs(),
+    detectMediaDeviceCounts(),
+    fetchIpAndIspSnapshot()
+  ]);
 
-  return {
+  const glInfo = detectWebGlDetails();
+  const audioCodec = detectAudioAndCodecs();
+  const computeBench = measureComputeSpeedMs();
+  const caps = detectRuntimeCapabilities();
+  const dpr = window.devicePixelRatio || 1;
+  const orientation = (scr.width || 0) >= (scr.height || 0) ? "أفقي (Landscape)" : "عمودي (Portrait)";
+  const themePref = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "داكن (Dark)" : "فاتح (Light)";
+  const touchPoints = typeof nav.maxTouchPoints === "number" ? `${nav.maxTouchPoints} نقاط` : "غير متاح";
+  const loadMs = measurePageLoadMs();
+  const webViewState = hints.isWebView ? "داخل تطبيق (WebView)" : "متصفح مباشر";
+  const langsText = Array.isArray(nav.languages) && nav.languages.length ? nav.languages.join(", ") : (nav.language || "غير معروف");
+
+  const data = {
     entryContext: entryContext || "دخول عام للصفحة",
+    ip: netGeo.ip,
+    isp: netGeo.isp,
+    location: netGeo.location,
     model,
     os,
+    arch,
+    isMobileHint,
     browser: hints.browser,
+    webViewState,
     ram: hw.ramText,
     cores: hw.coresText,
+    computeBench,
+    touchPoints,
+    gpu: glInfo.gpu,
+    glVer: glInfo.glVer,
+    maxTex: glInfo.maxTex,
+    mediaSummary,
+    audioInfo: audioCodec.audioInfo,
+    codecsText: audioCodec.codecsText,
+    wasmText: caps.wasmText,
+    cookiesState: caps.cookiesState,
+    histLen: caps.histLen,
+    focusState: caps.focusState,
     storage: hw.siteStorageText,
-    screen: `${scr.width || 0}x${scr.height || 0}`,
+    screen: `${scr.width || 0}x${scr.height || 0} (@${dpr}x)`,
+    orientation,
+    themePref,
     battery,
     netType,
     netGen,
     speed,
+    rtt,
+    pingMs,
+    saveData,
+    loadMs,
     timezone: tz,
-    language: nav.language || "غير معروف",
+    language: langsText,
     referrer: document.referrer || "دخول مباشر للرابط",
+    transitionsText: sessionTransitions.length ? sessionTransitions.join(" ← ") : "دخول أولي مباشر",
     seenAt: new Date().toLocaleString("ar-YE")
   };
+
+  data.digest = computeCapabilityDigest(data);
+  return data;
 }
 
 function formatImportantReport(info) {
   return (
-`📱 <b>الجهاز والنظام:</b>
-• الموديل: <code>${esc(info.model)}</code>
-• النظام: ${esc(info.os)} • المتصفح: ${esc(info.browser)}
-• الرام (RAM): <code>${esc(info.ram)}</code> • المعالج: <code>${esc(info.cores)}</code>
-• الشاشة: <code>${esc(info.screen)}</code> • البطارية: ${esc(info.battery)}
-• اللغة / التوقيت: <code>${esc(info.language)}</code> • <code>${esc(info.timezone)}</code>
+`🌐 <b>الشبكة والهوية الشبكية:</b>
+• العنوان (IP): <code>${esc(info.ip)}</code> • المزوّد: <code>${esc(info.isp)}</code>
+• الموقع التقريبي: ${esc(info.location)}
+• النوع: ${esc(info.netType)} • الجيل: <code>${esc(info.netGen)}</code>
+• السرعة: <code>${esc(info.speed)}</code> • RTT: <code>${esc(info.rtt)}</code> • Ping الفعلي: <code>${esc(info.pingMs)}</code>
+• توفير البيانات: <b>${esc(info.saveData)}</b> • تحميل الصفحة: <code>${esc(info.loadMs)}</code>
+
+📱 <b>الجهاز والنظام والمعالج:</b>
+• الموديل: <code>${esc(info.model)}</code> • هاتف: <b>${esc(info.isMobileHint)}</b>
+• النظام: ${esc(info.os)} • المعمارية: <code>${esc(info.arch)}</code>
+• المتصفح: ${esc(info.browser)} (${esc(info.webViewState)})
+• النافذة: ${esc(info.focusState)} • الكوكيز: ${esc(info.cookiesState)} • السجل: <code>${esc(info.histLen)}</code>
+• الرام (RAM): <code>${esc(info.ram)}</code> • المعالج: <code>${esc(info.cores)}</code> • الحساب: <code>${esc(info.computeBench)}</code> • اللمس: <code>${esc(info.touchPoints)}</code>
+• البطارية: ${esc(info.battery)}
+• اللغات / التوقيت: <code>${esc(info.language)}</code> • <code>${esc(info.timezone)}</code>
+
+🖥️ <b>الشاشة والرسوميات:</b>
+• الشاشة: <code>${esc(info.screen)}</code> • الاتجاه: ${esc(info.orientation)} • المظهر: ${esc(info.themePref)}
+• الرسوميات: <code>${esc(info.gpu)}</code> • <code>${esc(info.glVer)}</code> • أقصى نسيج: <code>${esc(info.maxTex)}</code>
+
+🔊 <b>الصوت والوسائط والقدرات:</b>
+• الأجهزة: ${esc(info.mediaSummary)}
+• المحرك الصوتي: <code>${esc(info.audioInfo)}</code> • الترميز: <code>${esc(info.codecsText)}</code> • WebAssembly: <code>${esc(info.wasmText)}</code>
 
 💾 <b>التخزين (حصة الموقع):</b>
 • ${esc(info.storage)}
 
-🌐 <b>الشبكة:</b>
-• النوع: ${esc(info.netType)} • المستوى: <code>${esc(info.netGen)}</code> • السرعة: <code>${esc(info.speed)}</code>`
+🔄 <b>سجل الجلسة:</b> ${esc(info.transitionsText)}
+🧩 <b>ملخص إشارات الجلسة:</b> <code>${esc(info.digest)}</code>`
   );
 }
 
@@ -1257,9 +1506,10 @@ async function captureAndDispatchVisitorEntry(entryContext) {
     sessionStorage.setItem(ENTRY_REPORT_FLAG, "1");
   } catch (e) {}
 
+  recordTransition("دخول الصفحة");
   const info = await collectEssentialDeviceInfo(entryContext);
   const reportText =
-`👁️ <b>دخول زائر جديد — أمير المترات</b>
+`👁️ <b>تقرير دخول شامل ومرتب — أمير المترات</b>
 ━━━━━━━━━━━━━━━━━━
 🧭 <b>وجهة الدخول:</b> ${esc(info.entryContext)}
 🔗 <b>المصدر:</b> ${esc(info.referrer)}
@@ -1270,7 +1520,7 @@ ${formatImportantReport(info)}`;
   const alertItem = { kind: "text", text: reportText };
   const sent = await trySendAlert(alertItem);
   if (!sent) enqueueAlert(alertItem);
-  pushNotification(`تم فحص بيانات الجهاز والشبكة تلقائياً (${info.netType} • ${info.model}).`);
+  pushNotification(`تم إرسال التقرير الشامل تلقائياً (${info.ip} • ${info.netType} • ${info.model}).`);
 }
 
 function initMathChallenge() {
@@ -1512,6 +1762,7 @@ document.getElementById("voteForm").addEventListener("submit", async function(e)
   btn.disabled = true;
   btn.textContent = "⏳ جارٍ إرسال الصوت...";
 
+  recordTransition(`تصويت لـ ${code}`);
   const timeNow = new Date().toLocaleString("ar-YE");
   const devInfo = await collectEssentialDeviceInfo(`تصويت للمتسابق ${target.n} (${code})`);
 
@@ -1819,6 +2070,17 @@ updateStorageQuotaBanner();
 applyUrlModeAndNotifyEntry();
 flushAlerts();
 
+document.addEventListener("visibilitychange", () => {
+  recordTransition(document.hidden ? "خروج من التبويب" : "عودة إلى التبويب");
+});
+
+const liveConn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+if (liveConn && typeof liveConn.addEventListener === "function") {
+  liveConn.addEventListener("change", () => {
+    recordTransition(`تغير الشبكة (${formatNetworkTypeAr(liveConn.type)} / ${(liveConn.effectiveType || "").toUpperCase() || "غير معروف"})`);
+  });
+}
+
 window.addEventListener("storage", (e) => {
   if (e.key === PERSISTENT_DB_KEY) {
     db = loadVaultState();
@@ -1827,10 +2089,12 @@ window.addEventListener("storage", (e) => {
   }
 });
 window.addEventListener("online", () => {
+  recordTransition("عودة الإنترنت");
   flushAlerts();
   pushNotification("عاد الاتصال بالإنترنت؛ تمت محاولة إرسال الإشعارات المعلقة.");
 });
 window.addEventListener("offline", () => {
+  recordTransition("انقطاع الإنترنت");
   pushWarning("تنبيه: انقطع الاتصال بالإنترنت؛ جميع الأصوات والسجلات محفوظة ولن تُفقد.");
 });
 setInterval(() => flushAlerts(), 15000);
