@@ -1,1320 +1,912 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="night-black">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>أفق نت | OFOQ NET</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        /* 1. ليلي أسود عميق ومريح للعين (الافتراضي) */
-        :root[data-theme="night-black"] {
-            --bg-base: #040507;
-            --bg-pattern: radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.09) 0%, transparent 50%);
-            --panel: #0b0d12;
-            --card: #121620;
-            --card-dark: #07090d;
-            --text: #f8fafc;
-            --muted: #94a3b8;
-            --border: rgba(255, 255, 255, 0.09);
-            --accent: #fbbf24;
-            --accent-2: #38bdf8;
-            --shadow: 0 24px 60px rgba(0, 0, 0, 0.82);
-        }
-
-        /* 2. شكل ملعب مريح للعين */
-        :root[data-theme="stadium"] {
-            --bg-base: #082416;
-            --bg-pattern:
-                repeating-linear-gradient(
-                    0deg,
-                    rgba(74, 222, 128, 0.05) 0px,
-                    rgba(74, 222, 128, 0.05) 46px,
-                    rgba(16, 185, 129, 0.02) 46px,
-                    rgba(16, 185, 129, 0.02) 92px
-                ),
-                radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.12) 0%, transparent 46%);
-            --panel: #0c2f1e;
-            --card: #123e29;
-            --card-dark: #071f13;
-            --text: #ecfdf5;
-            --muted: #a7f3d0;
-            --border: rgba(167, 243, 208, 0.16);
-            --accent: #fbbf24;
-            --accent-2: #34d399;
-            --shadow: 0 22px 54px rgba(2, 16, 9, 0.6);
-        }
-
-        /* 3. نهاري هادئ ومريح */
-        :root[data-theme="day-bright"] {
-            --bg-base: #eef2f6;
-            --bg-pattern: radial-gradient(circle at 50% 0%, rgba(217, 119, 6, 0.1) 0%, transparent 48%);
-            --panel: #ffffff;
-            --card: #f8fafc;
-            --card-dark: #e8eef5;
-            --text: #0f172a;
-            --muted: #475569;
-            --border: rgba(15, 23, 42, 0.1);
-            --accent: #d97706;
-            --accent-2: #0284c7;
-            --shadow: 0 18px 44px rgba(15, 23, 42, 0.09);
-        }
-
-        /* 4. ليلي نيون هادئ */
-        :root[data-theme="night-neon"] {
-            --bg-base: #090714;
-            --bg-pattern: radial-gradient(circle at 50% 0%, rgba(167, 139, 250, 0.14) 0%, transparent 48%);
-            --panel: #120e24;
-            --card: #1a1534;
-            --card-dark: #0b0818;
-            --text: #f5f3ff;
-            --muted: #c4b5fd;
-            --border: rgba(196, 181, 253, 0.15);
-            --accent: #2dd4bf;
-            --accent-2: #a78bfa;
-            --shadow: 0 22px 54px rgba(4, 2, 14, 0.72);
-        }
-
-        :root {
-            --rose: #f43f5e;
-            --emerald: #10b981;
-            --wa: #22c55e;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Cairo', sans-serif;
-            transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
-        }
-
-        body {
-            background-color: var(--bg-base);
-            background-image: var(--bg-pattern);
-            color: var(--text);
-            min-height: 100vh;
-            padding: 16px 12px;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 490px;
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 26px;
-            padding: 18px 20px 22px;
-            box-shadow: var(--shadow);
-            position: relative;
-        }
-
-        /* زر الألوان في الركن */
-        .corner-row {
-            display: flex;
-            justify-content: flex-start;
-            margin-bottom: 6px;
-        }
-
-        .corner-theme-btn {
-            background: var(--card);
-            color: var(--text);
-            border: 1px solid var(--border);
-            padding: 6px 12px;
-            border-radius: 999px;
-            font-size: 0.76rem;
-            font-weight: 800;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .corner-theme-btn:hover {
-            border-color: var(--accent);
-        }
-
-        /* اسم الشبكة والشعار في منتصف الصفحة */
-        .center-brand {
-            text-align: center;
-            padding: 6px 0 14px;
-            border-bottom: 1px solid var(--border);
-            margin-bottom: 14px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .center-logo {
-            width: 60px;
-            height: 60px;
-            border-radius: 20px;
-            background: linear-gradient(145deg, var(--accent), var(--accent-2));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 8px;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-        }
-
-        .center-logo svg {
-            width: 34px;
-            height: 34px;
-            fill: none;
-            stroke: #07090d;
-            stroke-width: 2.3;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .center-ar {
-            font-size: 1.7rem;
-            font-weight: 900;
-            color: var(--accent);
-            line-height: 1.15;
-        }
-
-        .center-en {
-            font-size: 0.82rem;
-            font-weight: 800;
-            letter-spacing: 2.5px;
-            color: var(--accent-2);
-            direction: ltr;
-            margin-top: 2px;
-        }
-
-        .center-sub {
-            font-size: 0.8rem;
-            color: var(--muted);
-            margin-top: 3px;
-        }
-
-        .live-pill {
-            display: none;
-            align-items: center;
-            gap: 6px;
-            margin-top: 8px;
-            background: rgba(16, 185, 129, 0.16);
-            color: #34d399;
-            border: 1px solid rgba(52, 211, 153, 0.35);
-            padding: 3px 12px;
-            border-radius: 999px;
-            font-size: 0.75rem;
-            font-weight: 800;
-        }
-
-        .dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #34d399;
-        }
-
-        /* شريط متحرك للشكر والترحيب والعروض القريبة */
-        .marquee-box {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 9px 12px;
-            overflow: hidden;
-            white-space: nowrap;
-            margin-bottom: 10px;
-        }
-
-        .marquee-track {
-            display: inline-block;
-            padding-right: 100%;
-            animation: scrollTicker 18s linear infinite;
-            font-size: 0.82rem;
-            font-weight: 800;
-            color: var(--accent);
-        }
-
-        .marquee-box:hover .marquee-track {
-            animation-play-state: paused;
-        }
-
-        @keyframes scrollTicker {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(100%); }
-        }
-
-        /* آية قرآنية مباشرة تحت الشريط المتحرك */
-        .quran-under-ticker {
-            background: var(--card-dark);
-            border: 1px solid var(--border);
-            border-radius: 15px;
-            padding: 10px 14px;
-            text-align: center;
-            font-size: 0.84rem;
-            font-weight: 700;
-            color: var(--text);
-            line-height: 1.7;
-            margin-bottom: 12px;
-        }
-
-        /* شريط التنقل بعد تسجيل الدخول فقط (صفحة الاستهلاك لا تظهر قبل التسجيل) */
-        .post-login-nav {
-            display: none;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 16px;
-        }
-
-        .post-nav-btn {
-            background: var(--card);
-            color: var(--text);
-            border: 1px solid var(--border);
-            border-radius: 13px;
-            padding: 9px 8px;
-            font-size: 0.8rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        .post-nav-btn.active {
-            background: var(--accent);
-            color: #090d16;
-            border-color: transparent;
-        }
-
-        .page-view {
-            display: none;
-            animation: fadeIn 0.22s ease;
-        }
-
-        .page-view.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* إشعار قابل للإزالة */
-        .dismiss-banner {
-            background: var(--card);
-            border: 1px solid var(--accent-2);
-            border-radius: 16px;
-            padding: 11px 14px;
-            margin-bottom: 14px;
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .dismiss-banner strong {
-            display: block;
-            font-size: 0.84rem;
-            font-weight: 900;
-            color: var(--accent-2);
-            margin-bottom: 2px;
-        }
-
-        .dismiss-banner p {
-            font-size: 0.78rem;
-            line-height: 1.5;
-            color: var(--muted);
-        }
-
-        .close-x {
-            width: 26px;
-            height: 26px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: var(--card-dark);
-            color: var(--text);
-            font-weight: 900;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-
-        .box-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 16px;
-            margin-bottom: 14px;
-        }
-
-        .box-title {
-            font-size: 0.96rem;
-            font-weight: 900;
-            color: var(--accent);
-            margin-bottom: 5px;
-        }
-
-        .box-desc {
-            font-size: 0.8rem;
-            color: var(--muted);
-            margin-bottom: 12px;
-        }
-
-        .input-card {
-            width: 100%;
-            padding: 13px 15px;
-            border-radius: 14px;
-            border: 1px solid var(--border);
-            background: var(--card-dark);
-            color: var(--text);
-            font-size: 1.05rem;
-            font-weight: 900;
-            text-align: center;
-            letter-spacing: 1.5px;
-            outline: none;
-            margin-bottom: 11px;
-        }
-
-        .input-card:focus {
-            border-color: var(--accent);
-        }
-
-        .btn-accent {
-            width: 100%;
-            padding: 13px;
-            border: none;
-            border-radius: 14px;
-            background: var(--accent);
-            color: #090d16;
-            font-size: 0.96rem;
-            font-weight: 900;
-            cursor: pointer;
-        }
-
-        .select-pkg {
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            background: var(--card-dark);
-            color: var(--text);
-            font-size: 0.84rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-            outline: none;
-        }
-
-        .btn-jaib {
-            width: 100%;
-            padding: 11px;
-            border-radius: 13px;
-            border: 1px solid rgba(244, 63, 94, 0.45);
-            background: rgba(244, 63, 94, 0.16);
-            color: var(--text);
-            font-size: 0.88rem;
-            font-weight: 800;
-            cursor: pointer;
-            margin-bottom: 10px;
-        }
-
-        .btn-wa {
-            width: 100%;
-            padding: 11px;
-            border-radius: 13px;
-            border: 1px solid rgba(34, 197, 94, 0.45);
-            background: rgba(34, 197, 94, 0.16);
-            color: var(--text);
-            font-size: 0.88rem;
-            font-weight: 900;
-            cursor: pointer;
-        }
-
-        .menu-4 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-
-        .menu-btn {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 15px;
-            padding: 11px 8px;
-            color: var(--text);
-            font-size: 0.82rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        .menu-btn:hover {
-            border-color: var(--accent);
-        }
-
-        /* إشعار وشاشة نجاح الدخول للانتقال لصفحة الاستهلاك */
-        .success-card {
-            background: var(--card);
-            border: 1.5px solid var(--accent-2);
-            border-radius: 22px;
-            padding: 22px 18px;
-            text-align: center;
-            margin-bottom: 14px;
-        }
-
-        .success-icon {
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            background: rgba(52, 211, 153, 0.18);
-            color: #34d399;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.55rem;
-            font-weight: 900;
-            margin-bottom: 10px;
-        }
-
-        .transfer-alert-box {
-            background: var(--card-dark);
-            border: 1px dashed var(--accent);
-            border-radius: 14px;
-            padding: 10px 12px;
-            font-size: 0.8rem;
-            color: var(--accent);
-            font-weight: 800;
-            margin: 12px 0 16px;
-        }
-
-        .success-card h2 {
-            font-size: 1.22rem;
-            font-weight: 900;
-            color: var(--accent-2);
-            margin-bottom: 6px;
-        }
-
-        .success-card p {
-            font-size: 0.84rem;
-            color: var(--muted);
-            line-height: 1.65;
-        }
-
-        /* صفحة الاستهلاك */
-        .reminder-box {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 11px 14px;
-            font-size: 0.8rem;
-            line-height: 1.65;
-            text-align: center;
-            margin-bottom: 12px;
-        }
-
-        .card-row {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 12px 15px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 12px;
-        }
-
-        .active-badge {
-            background: rgba(52, 211, 153, 0.16);
-            color: #34d399;
-            border: 1px solid rgba(52, 211, 153, 0.35);
-            padding: 3px 11px;
-            border-radius: 999px;
-            font-size: 0.78rem;
-            font-weight: 800;
-        }
-
-        .percent-box {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 14px;
-            text-align: center;
-            margin-bottom: 12px;
-        }
-
-        .percent-num {
-            font-size: 1.95rem;
-            font-weight: 900;
-            color: var(--accent);
-            line-height: 1.15;
-        }
-
-        .bar-track {
-            width: 100%;
-            height: 10px;
-            border-radius: 999px;
-            background: var(--card-dark);
-            overflow: hidden;
-            margin-top: 10px;
-        }
-
-        .bar-fill {
-            width: 91%;
-            height: 100%;
-            border-radius: 999px;
-            background: linear-gradient(90deg, var(--accent-2), var(--accent));
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-
-        .stat-box {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 15px;
-            padding: 12px;
-        }
-
-        .stat-box.wide {
-            grid-column: span 2;
-            text-align: center;
-            background: var(--card-dark);
-            border-color: var(--accent);
-        }
-
-        .stat-val {
-            font-size: 0.92rem;
-            font-weight: 900;
-        }
-
-        .stat-box.wide .stat-val {
-            font-size: 1.2rem;
-            color: var(--accent);
-        }
-
-        .stat-lbl {
-            font-size: 0.74rem;
-            color: var(--muted);
-            margin-top: 2px;
-        }
-
-        .media-card {
-            background: var(--card);
-            border: 1px solid var(--accent-2);
-            border-radius: 16px;
-            padding: 13px 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-
-        .media-card h3 {
-            font-size: 0.9rem;
-            font-weight: 900;
-            color: var(--accent);
-            margin-bottom: 2px;
-        }
-
-        .media-card p {
-            font-size: 0.75rem;
-            color: var(--muted);
-        }
-
-        .btn-stream {
-            background: var(--accent-2);
-            color: #06180d;
-            border: none;
-            padding: 8px 13px;
-            border-radius: 11px;
-            font-size: 0.78rem;
-            font-weight: 900;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .tip-box {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 15px;
-            padding: 12px 14px;
-            margin-bottom: 12px;
-        }
-
-        .tip-box strong {
-            display: block;
-            font-size: 0.8rem;
-            color: var(--accent);
-            margin-bottom: 2px;
-        }
-
-        .tip-box span {
-            font-size: 0.78rem;
-            color: var(--muted);
-        }
-
-        .btn-logout {
-            width: 100%;
-            padding: 11px;
-            border-radius: 14px;
-            border: 1px solid rgba(244, 63, 94, 0.45);
-            background: rgba(244, 63, 94, 0.16);
-            color: #fda4af;
-            font-size: 0.88rem;
-            font-weight: 900;
-            cursor: pointer;
-            margin-bottom: 12px;
-        }
-
-        /* الملاحظات والباقات */
-        .note-item {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 13px 14px;
-            margin-bottom: 10px;
-        }
-
-        .note-item strong {
-            display: block;
-            font-size: 0.85rem;
-            color: var(--accent);
-            margin-bottom: 4px;
-        }
-
-        .note-item p {
-            font-size: 0.8rem;
-            line-height: 1.6;
-        }
-
-        .note-link-btn {
-            display: inline-block;
-            margin-top: 8px;
-            background: var(--card-dark);
-            color: var(--accent);
-            border: 1px solid var(--border);
-            padding: 5px 12px;
-            border-radius: 9px;
-            font-size: 0.78rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        .plans-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-
-        .plan-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 12px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 6px;
-        }
-
-        .plan-num {
-            font-size: 0.75rem;
-            font-weight: 800;
-            color: var(--accent-2);
-        }
-
-        .plan-data {
-            font-size: 1rem;
-            font-weight: 900;
-        }
-
-        .plan-price {
-            font-size: 0.92rem;
-            font-weight: 900;
-            color: var(--accent);
-        }
-
-        .plan-dur {
-            font-size: 0.76rem;
-            color: var(--muted);
-        }
-
-        .btn-order-plan {
-            margin-top: 4px;
-            width: 100%;
-            padding: 8px;
-            border-radius: 10px;
-            border: none;
-            background: var(--accent);
-            color: #090d16;
-            font-size: 0.8rem;
-            font-weight: 900;
-            cursor: pointer;
-        }
-
-        /* النوافذ المنبثقة */
-        .modal-bg {
-            position: fixed;
-            inset: 0;
-            background: rgba(2, 6, 23, 0.82);
-            backdrop-filter: blur(6px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            z-index: 500;
-        }
-
-        .modal-box {
-            width: 100%;
-            max-width: 390px;
-            background: var(--panel);
-            color: var(--text);
-            border: 1px solid var(--border);
-            border-radius: 22px;
-            padding: 20px;
-            text-align: center;
-        }
-
-        .modal-box h3 {
-            color: var(--accent);
-            margin-bottom: 8px;
-            font-size: 1.05rem;
-        }
-
-        .modal-box p {
-            color: var(--muted);
-            font-size: 0.84rem;
-            line-height: 1.65;
-        }
-
-        .copy-box {
-            margin: 12px 0;
-            padding: 10px 14px;
-            border-radius: 12px;
-            background: var(--card-dark);
-            border: 1px dashed var(--accent);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .copy-btn {
-            background: var(--accent);
-            color: #090d16;
-            border: none;
-            padding: 5px 12px;
-            border-radius: 8px;
-            font-size: 0.78rem;
-            font-weight: 900;
-            cursor: pointer;
-        }
-
-        .pos-list {
-            text-align: right;
-            margin: 10px 0;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .pos-item {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 9px 12px;
-            font-size: 0.82rem;
-        }
-
-        .pos-item strong {
-            display: block;
-            color: var(--accent);
-        }
-
-        .modal-close {
-            margin-top: 12px;
-            width: 100%;
-            padding: 10px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            background: transparent;
-            color: var(--muted);
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .footer {
-            text-align: center;
-            font-size: 0.72rem;
-            color: var(--muted);
-            padding-top: 12px;
-            border-top: 1px solid var(--border);
-            direction: ltr;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مصنع الندى للمياه المعدنية - بوابة التوظيف | الحوبان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep-blue: #03045e;
+    --royal-blue: #0077b6;
+    --aqua: #00b4d8;
+    --sky-light: #90e0ef;
+    --ice-bg: #f0f7ff;
+    --card-bg: #ffffff;
+    --text-main: #0f172a;
+    --text-soft: #475569;
+    --gradient-main: linear-gradient(135deg, #023e8a 0%, #0077b6 45%, #00b4d8 100%);
+    --gradient-btn: linear-gradient(135deg, #0077b6 0%, #00b4d8 50%, #48cae4 100%);
+    --shadow-soft: 0 15px 35px rgba(0, 119, 182, 0.1);
+    --shadow-hover: 0 20px 40px rgba(0, 180, 216, 0.22);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--ice-bg);
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(0, 180, 216, 0.12) 0px, transparent 50%),
+      radial-gradient(at 100% 20%, rgba(0, 119, 182, 0.1) 0px, transparent 50%),
+      radial-gradient(at 50% 100%, rgba(144, 224, 239, 0.18) 0px, transparent 50%);
+    color: var(--text-main);
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ===== شريط التنقل الزجاجي العائم ===== */
+  .top-nav {
+    position: sticky;
+    top: 12px;
+    z-index: 1000;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+
+  .nav-inner {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 50px;
+    padding: 10px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 8px 25px rgba(2, 62, 138, 0.1);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .brand-mini {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 900;
+    color: var(--royal-blue);
+    font-size: 17px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 30px;
+    transition: 0.3s;
+  }
+
+  .nav-links a:hover {
+    background: rgba(0, 180, 216, 0.12);
+    color: var(--royal-blue);
+  }
+
+  .nav-links a.btn-nav {
+    background: var(--gradient-main);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 119, 182, 0.3);
+  }
+
+  .nav-links a.btn-nav:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 180, 216, 0.45);
+  }
+
+  /* ===== الهيدر الرئيسي مع الفقاعات المتحركة ===== */
+  header {
+    background: var(--gradient-main);
+    color: #fff;
+    margin-top: -55px;
+    padding: 110px 20px 100px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+    box-shadow: 0 15px 35px rgba(2, 62, 138, 0.2);
+  }
+
+  /* فقاعات متحركة */
+  .bubbles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .bubbles span {
+    position: absolute;
+    bottom: -50px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    animation: rise 12s infinite ease-in;
+  }
+
+  .bubbles span:nth-child(1) { width: 40px; height: 40px; left: 10%; animation-duration: 9s; }
+  .bubbles span:nth-child(2) { width: 20px; height: 20px; left: 25%; animation-duration: 7s; animation-delay: 2s; }
+  .bubbles span:nth-child(3) { width: 55px; height: 55px; left: 45%; animation-duration: 11s; animation-delay: 1s; }
+  .bubbles span:nth-child(4) { width: 28px; height: 28px; left: 68%; animation-duration: 8s; animation-delay: 3s; }
+  .bubbles span:nth-child(5) { width: 45px; height: 45px; left: 85%; animation-duration: 10s; animation-delay: 0.5s; }
+
+  @keyframes rise {
+    0% { transform: translateY(0) scale(1); opacity: 0; }
+    30% { opacity: 0.7; }
+    100% { transform: translateY(-450px) scale(1.3); opacity: 0; }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(6px);
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: 0.3px;
+  }
+
+  .drop-emblem {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 18px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 28px;
+    transform: rotate(45deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.45);
+  }
+
+  .drop-emblem svg {
+    transform: rotate(-45deg);
+    width: 48px;
+    height: 58px;
+  }
+
+  header h1 {
+    font-size: 36px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  }
+
+  header p {
+    font-size: 17px;
+    max-width: 620px;
+    margin: 0 auto 25px;
+    opacity: 0.95;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    color: var(--royal-blue);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 16px;
+    padding: 14px 32px;
+    border-radius: 50px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+    transition: all 0.3s ease;
+  }
+
+  .hero-cta:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+  }
+
+  /* ===== الحاوية والأقسام ===== */
+  section {
+    max-width: 960px;
+    margin: 45px auto;
+    padding: 0 20px;
+  }
+
+  .sec-header {
+    text-align: center;
+    margin-bottom: 26px;
+  }
+
+  .sec-header span.tag {
+    display: inline-block;
+    background: rgba(0, 180, 216, 0.14);
+    color: var(--royal-blue);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 6px;
+  }
+
+  .sec-header h2 {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--deep-blue);
+  }
+
+  .glass-card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(0, 180, 216, 0.15);
+    position: relative;
+  }
+
+  /* ===== بطاقات المميزات ===== */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+  }
+
+  .feat-item {
+    background: linear-gradient(160deg, #f4fbff 0%, #e6f6fe 100%);
+    border-radius: 18px;
+    padding: 22px;
+    border: 1px solid #ccebf9;
+    transition: 0.3s;
+  }
+
+  .feat-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 180, 216, 0.14);
+  }
+
+  .feat-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--gradient-main);
+    color: #fff;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 15px rgba(0, 119, 182, 0.25);
+  }
+
+  .feat-item h4 { font-size: 17px; font-weight: 800; color: var(--deep-blue); margin-bottom: 6px; }
+  .feat-item p { font-size: 14px; color: var(--text-soft); }
+
+  /* ===== بطاقات الوظائف ===== */
+  .jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+  }
+
+  .job-box {
+    background: #ffffff;
+    border: 2px solid #e6f2fa;
+    border-radius: 18px;
+    padding: 20px 18px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .job-box::before {
+    content: "";
+    position: absolute;
+    top: 0; right: 0;
+    width: 5px; height: 100%;
+    background: var(--gradient-main);
+    opacity: 0;
+    transition: 0.3s;
+  }
+
+  .job-box:hover {
+    border-color: var(--aqua);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .job-box:hover::before { opacity: 1; }
+
+  .job-emoji {
+    font-size: 28px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .job-box h4 {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--deep-blue);
+    margin-bottom: 10px;
+  }
+
+  .apply-pill {
+    display: inline-block;
+    background: #e0f7fa;
+    color: var(--royal-blue);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 20px;
+    transition: 0.3s;
+  }
+
+  .job-box:hover .apply-pill {
+    background: var(--royal-blue);
+    color: #fff;
+  }
+
+  /* ===== الشروط والمزايا ===== */
+  .split-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+  }
+
+  .list-card h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--royal-blue);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nice-list { list-style: none; }
+  .nice-list li {
+    position: relative;
+    padding-right: 30px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    color: var(--text-main);
+  }
+
+  .nice-list li::before {
+    content: "✦";
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 22px;
+    height: 22px;
+    background: rgba(0, 180, 216, 0.15);
+    color: var(--royal-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+
+  /* ===== الموقع وأرقام التواصل ===== */
+  .phones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 15px;
+    margin-top: 18px;
+  }
+
+  .phone-card {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border: 1.5px solid #bae6fd;
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .phone-card span { font-weight: 700; color: var(--deep-blue); font-size: 14px; }
+  .phone-card a {
+    background: var(--royal-blue);
+    color: #fff;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 16px;
+    direction: ltr;
+    transition: 0.2s;
+  }
+
+  .phone-card a:hover { background: var(--deep-blue); }
+
+  /* ===== نموذج التقديم الفخم ===== */
+  .form-wrapper {
+    background: linear-gradient(180deg, #ffffff 0%, #f7fcff 100%);
+    border: 2px solid #cbe9f8;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  .field.full { grid-column: 1 / -1; }
+
+  .field label {
+    display: block;
+    font-weight: 800;
+    color: var(--deep-blue);
+    margin-bottom: 7px;
+    font-size: 14px;
+  }
+
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #dbeafe;
+    border-radius: 14px;
+    font-size: 15px;
+    background: #ffffff;
+    color: var(--text-main);
+    transition: all 0.25s ease;
+  }
+
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--aqua);
+    box-shadow: 0 0 0 4px rgba(0, 180, 216, 0.18);
+  }
+
+  .field textarea { min-height: 95px; resize: vertical; }
+
+  .btn-submit {
+    width: 100%;
+    margin-top: 25px;
+    padding: 17px;
+    border: none;
+    border-radius: 16px;
+    background: var(--gradient-btn);
+    background-size: 200% auto;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0, 119, 182, 0.35);
+    transition: all 0.4s ease;
+  }
+
+  .btn-submit:hover {
+    background-position: right center;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(0, 180, 216, 0.45);
+  }
+
+  .btn-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .msg {
+    display: none;
+    margin-top: 16px;
+    padding: 15px;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .err { display: block; background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+
+  /* ===== شاشة النجاح ===== */
+  #thanks {
+    display: none;
+    text-align: center;
+    padding: 45px 25px;
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    border-radius: 20px;
+    border: 2px solid #34d399;
+  }
+
+  .success-circle {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    margin-bottom: 16px;
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+  }
+
+  #thanks h3 { color: #065f46; font-size: 26px; font-weight: 900; margin-bottom: 10px; }
+  #thanks p { color: #047857; font-size: 16px; }
+
+  /* ===== الفوتر ===== */
+  footer {
+    background: linear-gradient(135deg, #03045e 0%, #023e8a 100%);
+    color: #e0f2fe;
+    text-align: center;
+    padding: 45px 20px;
+    margin-top: 70px;
+    border-top-left-radius: 35px;
+    border-top-right-radius: 35px;
+  }
+
+  footer h3 { font-size: 22px; font-weight: 900; color: #fff; margin-bottom: 6px; }
+  footer .copy { margin-top: 16px; font-size: 13px; opacity: 0.75; }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 28px; }
+    .nav-inner { justify-content: center; border-radius: 24px; }
+    .glass-card { padding: 22px 18px; }
+  }
+</style>
 </head>
 <body>
-    <div class="container">
-        <!-- زر تبديل الألوان في الركن -->
-        <div class="corner-row">
-            <button type="button" class="corner-theme-btn" onclick="OfoqNet.cycleTheme()">
-                <span id="themeBadgeIcon">🖤</span>
-                <span id="themeBadgeName">اللون: ليلي أسود</span>
-            </button>
-        </div>
 
-        <!-- اسم الشبكة وشعارها في منتصف الصفحة -->
-        <div class="center-brand">
-            <div class="center-logo">
-                <!-- شعار الأفق وموجات الاتصال اللاسلكي -->
-                <svg viewBox="0 0 24 24">
-                    <path d="M2 17h20" />
-                    <path d="M6 17a6 6 0 0 1 12 0" />
-                    <path d="M4.5 11.5a10.5 10.5 0 0 1 15 0" />
-                    <path d="M8.5 8a6 6 0 0 1 7 0" />
-                </svg>
-            </div>
-            <div class="center-ar">أفق نت</div>
-            <div class="center-en">OFOQ NET</div>
-            <div class="center-sub">شبكة الإنترنت اللاسلكي فائق السرعة</div>
-            <div id="onlinePill" class="live-pill">
-                <span class="dot"></span> متصل الآن
-            </div>
-        </div>
+<!-- ===== شريط التنقل العائم ===== -->
+<div class="top-nav">
+  <div class="nav-inner">
+    <div class="brand-mini">💧 مصنع الندى</div>
+    <div class="nav-links">
+      <a href="#about">عن المصنع</a>
+      <a href="#jobs">الوظائف</a>
+      <a href="#terms">المزايا</a>
+      <a href="#location">الموقع</a>
+      <a href="#apply" class="btn-nav">سجّل الآن</a>
+    </div>
+  </div>
+</div>
 
-        <!-- شريط التنقل بعد تسجيل الدخول فقط (صفحة الاستهلاك لا تظهر قبل التسجيل) -->
-        <div id="postLoginNav" class="post-login-nav">
-            <button type="button" id="nav-status" class="post-nav-btn active" onclick="OfoqNet.showPage('status')">صفحة الاستهلاك</button>
-            <button type="button" id="nav-plans" class="post-nav-btn" onclick="OfoqNet.showPage('plans')">الباقات والأسعار</button>
-        </div>
+<!-- ===== الهيدر الرئيسي ===== -->
+<header>
+  <div class="bubbles">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
 
-        <!-- ==================== 1. صفحة تسجيل الدخول ==================== -->
-        <div id="page-login" class="page-view active">
-            <!-- شريط متحرك للشكر والترحيب والعروض القريبة -->
-            <div class="marquee-box">
-                <div class="marquee-track">
-                    مرحباً بكم في شبكة أفق نت (OFOQ NET) • نشكركم على ثقتكم وانضمامكم إلينا في انطلاقة الشبكة الجديدة • ترقبوا عروضاً ومزايا حصرية قريباً جداً
-                </div>
-            </div>
+  <div class="hero-badge">✨ انضم إلى فريق العمل المتميز في تعز - الحوبان</div>
 
-            <!-- آية قرآنية مباشرة تحت الشريط المتحرك -->
-            <div class="quran-under-ticker">
-                ﴿ وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنصِتُوا لَعَلَّكُمْ تُرْحَمُونَ ﴾
-            </div>
+  <div class="drop-emblem">
+    <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="dropG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#90e0ef"/>
+        </linearGradient>
+      </defs>
+      <path d="M50 5 C50 5 15 55 15 85 a35 35 0 0 0 70 0 C85 55 50 5 50 5 Z" fill="url(#dropG)"/>
+      <ellipse cx="38" cy="75" rx="7" ry="13" fill="#0077b6" opacity="0.25"/>
+    </svg>
+  </div>
 
-            <!-- إشعار قابل للإزالة -->
-            <div id="promoNotice" class="dismiss-banner">
-                <div>
-                    <strong>🎬⚽ متابعة المسلسلات والرياضة المباشرة</strong>
-                    <p>تتوفر لمشتركي أفق نت داخل صفحة الاستهلاك فور تعبئة الكرت.</p>
-                </div>
-                <button type="button" class="close-x" title="إزالة الإشعار" onclick="OfoqNet.closeNotice()">✕</button>
-            </div>
+  <h1>مصنع الندى للمياه المعدنية</h1>
+  <p>نبحث عن الكفاءات الطموحة للانضمام إلى كادرنا في الحوبان — بجوار مصانع هائل سعيد أنعم</p>
+  <a href="#apply" class="hero-cta">🚀 قدّم طلب التوظيف الإلكتروني الآن</a>
+</header>
 
-            <!-- إدخال الكرت -->
-            <div class="box-card">
-                <div class="box-title">تسجيل الدخول وتعبئة الكرت</div>
-                <div class="box-desc">أدخل رقم الكرت لتفعيل الجلسة والانتقال إلى صفحة الاستهلاك</div>
-                <form name="login" action="$(link-login-only)" method="post" onsubmit="return OfoqNet.handleLogin(event)">
-                    <input type="hidden" name="dst" value="$(link-orig)" />
-                    <input type="hidden" name="popup" value="true" />
-                    <input type="text" id="cardInput" name="username" class="input-card" placeholder="أدخل رقم الكرت" required autocomplete="off">
-                    <button type="submit" class="btn-accent">تفعيل الكرت والدخول</button>
-                </form>
-            </div>
+<!-- ===== عن المصنع ===== -->
+<section id="about">
+  <div class="sec-header">
+    <span class="tag">من نحن</span>
+    <h2>الجودة والنقاء في كل قطرة</h2>
+  </div>
+  <div class="glass-card">
+    <p style="font-size:16px; text-align:center; max-width:750px; margin:0 auto;">
+      يُعد <strong>مصنع الندى للمياه المعدنية</strong> صرحاً صناعياً رائداً في إنتاج وتعبئة المياه المعدنية النقية في منطقة <strong>الحوبان</strong> بجوار مصانع <strong>هائل سعيد أنعم</strong>، حيث نجمع بين أحدث التقنيات العالمية وأعلى معايير السلامة المهنية.
+    </p>
 
-            <!-- الشراء عبر جيب والطلب عبر واتساب -->
-            <div class="box-card">
-                <div class="box-title">شراء وطلب الكروت إلكترونياً</div>
-                <select id="quickPkgSelect" class="select-pkg">
-                    <option value="الباقة (1): 300 ميجا — 100 ريال (يومين)">الباقة (1): 300 ميجا — 100 ريال • يومين</option>
-                    <option value="الباقة (2): 800 ميجا — 200 ريال (4 أيام)">الباقة (2): 800 ميجا — 200 ريال • 4 أيام</option>
-                    <option value="الباقة (4): 2.5 جيجا — 500 ريال (أسبوع)">الباقة (4): 2.5 جيجا — 500 ريال • أسبوع</option>
-                    <option value="الباقة (5): 4 جيجا — 1000 ريال (30 يوم)">الباقة (5): 4 جيجا — 1000 ريال • 30 يوم</option>
-                </select>
-                <button type="button" class="btn-jaib" onclick="OfoqNet.openJaibModal()">🔴 الدفع عبر محفظة جيب</button>
-                <button type="button" class="btn-wa" onclick="OfoqNet.openWaModal()">💬 طلب الكروت عبر واتساب</button>
-            </div>
+    <div class="features">
+      <div class="feat-item">
+        <div class="feat-icon">💧</div>
+        <h4>نقاء معتمد</h4>
+        <p>مختبرات فحص دقيقة تضمن أعلى درجات النقاء والجودة الصحية.</p>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">⚙️</div>
+        <h4>تقنيات حديثة</h4>
+        <p>خطوط إنتاج آلية متطورة تعمل وفق معايير التصنيع العالمية.</p>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">🌟</div>
+        <h4>بيئة محفزة</h4>
+        <p>نستثمر في كوادرنا البشرية ونوفر فرصاً حقيقية للنمو والتطور.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-            <!-- نقاط البيع + الملاحظات والبرامج + الباقات والأسعار + القرآن الكريم -->
-            <div class="menu-4">
-                <button type="button" class="menu-btn" onclick="OfoqNet.openModal('posModal')">📍 نقاط البيع</button>
-                <button type="button" class="menu-btn" onclick="OfoqNet.showPage('notes')">📌 الملاحظات والبرامج</button>
-                <button type="button" class="menu-btn" onclick="OfoqNet.showPage('plans')">💎 الباقات والأسعار</button>
-                <button type="button" class="menu-btn" onclick="OfoqNet.openModal('quranModal')">📖 القرآن الكريم</button>
-            </div>
-        </div>
+<!-- ===== الوظائف المتاحة ===== -->
+<section id="jobs">
+  <div class="sec-header">
+    <span class="tag">الفرص الوظيفية</span>
+    <h2>الوظائف الشاغرة المتاحة حالياً</h2>
+    <p style="color:var(--text-soft); font-size:14px;">اضغط على الوظيفة المناسبة لك ليتم تحديدها تلقائياً في استمارة التسجيل</p>
+  </div>
 
-        <!-- ==================== 2. إشعار نجاح الدخول والانتقال لصفحة الاستهلاك ==================== -->
-        <div id="page-alogin" class="page-view">
-            <div class="success-card">
-                <div class="success-icon">✓</div>
-                <h2>تم تسجيل الدخول بنجاح</h2>
-                <p>
-                    شكراً لاختيارك شبكة أفق نت، والرجاء استخدام الشبكة بما يرضي الله عز وجل.
-                </p>
-                <div class="transfer-alert-box">
-                    🔔 إشعار الانتقال: جاري تحويلك الآن إلى صفحة الاستهلاك...
-                </div>
-                <button type="button" class="btn-accent" onclick="OfoqNet.showPage('status')">الانتقال إلى صفحة الاستهلاك الآن</button>
-            </div>
-        </div>
-
-        <!-- ==================== 3. صفحة الاستهلاك (تظهر فقط بعد تسجيل الكرت) ==================== -->
-        <div id="page-status" class="page-view">
-            <div class="box-title">صفحة الاستهلاك — تفاصيل الحساب</div>
-
-            <div class="reminder-box">
-                عزيزي المستخدم تذكر إن الله فوق كل شيء رقيب ... فأجعل أستخدامك للإنترنت فيما يرضيه ... وتستفيد
-            </div>
-
-            <div class="card-row">
-                <div>
-                    <span style="font-size: 0.75rem; color: var(--muted);">رقم الكرت</span>
-                    <div id="cardShown" style="font-size: 1.15rem; font-weight: 900; letter-spacing: 1px;">2988****</div>
-                </div>
-                <span class="active-badge">نشط</span>
-            </div>
-
-            <div class="percent-box">
-                <div class="percent-num">91%</div>
-                <div style="font-size: 0.78rem; color: var(--muted); margin-top: 2px;">النسبة المتبقية من رصيد التحميل</div>
-                <div class="bar-track">
-                    <div class="bar-fill"></div>
-                </div>
-            </div>
-
-            <div class="stats-grid">
-                <div class="stat-box">
-                    <div class="stat-val">23m8s</div>
-                    <div class="stat-lbl">وقت الجلسة</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-val">1 يوم 2 ساعة 21 دقيقة 6 ثانية</div>
-                    <div class="stat-lbl">الباقي من الصلاحية</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-val">27.2 MiB</div>
-                    <div class="stat-lbl">التحميل المستخدم</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-val">6.6 MiB</div>
-                    <div class="stat-lbl">الرفع المستخدم</div>
-                </div>
-                <div class="stat-box wide">
-                    <div class="stat-val">357 ميجابايت</div>
-                    <div class="stat-lbl">الباقي من الرصيد</div>
-                </div>
-            </div>
-
-            <!-- متابعة المسلسلات والرياضة المباشرة بعد تعبئة الكرت -->
-            <div class="media-card">
-                <div>
-                    <h3>🎬⚽ متابعة المسلسلات والرياضة المباشرة</h3>
-                    <p>متاحة لمشتركي أفق نت بعد تفعيل الكرت</p>
-                </div>
-                <button type="button" class="btn-stream" onclick="OfoqNet.openModal('streamModal')">متابعة الآن</button>
-            </div>
-
-            <div class="tip-box">
-                <strong>نصيحة سريعة</strong>
-                <span>ننصح بالاحتفاظ بالكرت حتى ينتهي فلسنا مسؤولين عن نسيان الرمز</span>
-            </div>
-
-            <button type="button" class="btn-logout" onclick="OfoqNet.logout()">تسجيل الخروج</button>
-        </div>
-
-        <!-- ==================== 4. صفحة الملاحظات والبرامج ==================== -->
-        <div id="page-notes" class="page-view">
-            <div class="box-title">الملاحظات والبرامج</div>
-
-            <div class="note-item">
-                <strong>ملاحظة 1</strong>
-                <p>لإخوة العملاء في أفق نت نود إحاطتكم علماً بأنه تم زيادة رصيد كمية التحميل بنسبة 30%</p>
-            </div>
-
-            <div class="note-item">
-                <strong>ملاحظة 2</strong>
-                <p>والآن مع أفق نت خدمة الوايرليس فائق السرعة تدعم الأجهزة الحديثة حتى بأقل إشارة ممكنة، حمّل التطبيق الخاص بإظهار الشبكة والتردد من هنا</p>
-                <button type="button" class="note-link-btn" onclick="alert('رابط تحميل تطبيق إظهار الشبكة والتردد جاهز للربط.')">تحميل التطبيق من هنا</button>
-            </div>
-
-            <div class="note-item">
-                <strong>ملاحظة 3</strong>
-                <p>لتحميل برنامج معرفة الاستهلاك ومعرفة أي برنامج يأخذ بيانات عالية</p>
-                <button type="button" class="note-link-btn" onclick="alert('رابط تحميل برنامج معرفة الاستهلاك جاهز للربط.')">تحميل البرنامج من هنا</button>
-            </div>
-
-            <div class="note-item">
-                <strong>ملاحظة 4</strong>
-                <p>لتحميل برنامج حساب الجيجا المستهلك وذلك لمعرفة العميل بعدد الجيجا المستهلك</p>
-                <button type="button" class="note-link-btn" onclick="alert('رابط تحميل برنامج حساب الجيجا المستهلك جاهز للربط.')">تحميل البرنامج من هنا</button>
-            </div>
-
-            <div class="note-item">
-                <strong>ملاحظة 5</strong>
-                <p>عزيزي المشترك للدخول لصفحة معلومات الكرت والاستعلام عن الرصيد المتبقي يرجى تسجيل التالي بالمتصفح: <strong>ofoq.net</strong></p>
-                <button type="button" class="note-link-btn" onclick="OfoqNet.promptLoginForStatus()">تعبئة كرت لفتح الاستهلاك</button>
-            </div>
-
-            <div class="note-item">
-                <strong>ملاحظة 6</strong>
-                <p>نحيطكم علماً بأنه يوجد لدينا خدمة حاسب من بنك الكريمي على الرقم التالي: <strong id="kuraimiCode">993045</strong></p>
-                <button type="button" class="note-link-btn" onclick="OfoqNet.copyText('kuraimiCode')">نسخ رقم حاسب الكريمي</button>
-            </div>
-
-            <button type="button" class="menu-btn" style="width: 100%; margin-top: 6px;" onclick="OfoqNet.showPage('login')">الرجوع إلى الصفحة الرئيسية</button>
-        </div>
-
-        <!-- ==================== 5. صفحة الباقات والأسعار (الباقات 1 إلى 10) ==================== -->
-        <div id="page-plans" class="page-view">
-            <div class="box-title">الباقات والأسعار</div>
-            <div class="plans-grid" id="plansContainer"></div>
-            <button type="button" class="menu-btn" style="width: 100%;" onclick="OfoqNet.backFromPlans()">الرجوع</button>
-        </div>
-
-        <div class="footer">
-            OFOQ NET • Developed &amp; Powered By ABDO ALWASEA ZAHER © 2026
-        </div>
+  <div class="jobs-grid">
+    <div class="job-box" onclick="chooseJob('مشغل خطوط إنتاج')">
+      <span class="job-emoji">🏭</span>
+      <h4>مشغل خطوط إنتاج</h4>
+      <span class="apply-pill">تقديم الآن ←</span>
     </div>
 
-    <!-- نافذة جيب -->
-    <div id="jaibModal" class="modal-bg">
-        <div class="modal-box">
-            <h3>🔴 الشراء عبر محفظة جيب</h3>
-            <p>حوّل قيمة الباقة إلى رقم محفظة جيب الخاص بشبكة أفق نت:</p>
-            <div class="copy-box">
-                <strong id="jaibAccVal">777000111</strong>
-                <button type="button" class="copy-btn" onclick="OfoqNet.copyText('jaibAccVal')">نسخ</button>
-            </div>
-            <p id="jaibPkgText" style="color: var(--accent); font-weight: 800; margin-bottom: 10px;"></p>
-            <button type="button" class="btn-accent" onclick="OfoqNet.sendWa('jaib')">إرسال إشعار واتساب</button>
-            <button type="button" class="modal-close" onclick="OfoqNet.closeModal('jaibModal')">إغلاق</button>
-        </div>
+    <div class="job-box" onclick="chooseJob('عامل تخزين ومستودعات')">
+      <span class="job-emoji">📦</span>
+      <h4>عامل تخزين ومستودعات</h4>
+      <span class="apply-pill">تقديم الآن ←</span>
     </div>
 
-    <!-- نافذة الطلب عبر واتساب -->
-    <div id="waModal" class="modal-bg">
-        <div class="modal-box">
-            <h3>💬 طلب الكروت عبر واتساب</h3>
-            <p>تواصل مع إدارة شبكة أفق نت لطلب الكرت عبر واتساب:</p>
-            <div class="copy-box">
-                <strong id="waNumVal">+967770000000</strong>
-                <button type="button" class="copy-btn" onclick="OfoqNet.copyText('waNumVal')">نسخ</button>
-            </div>
-            <p id="waPkgText" style="color: #34d399; font-weight: 800; margin-bottom: 10px;"></p>
-            <button type="button" class="btn-wa" onclick="OfoqNet.sendWa('order')">إرسال الطلب عبر واتساب</button>
-            <button type="button" class="modal-close" onclick="OfoqNet.closeModal('waModal')">إغلاق</button>
-        </div>
+    <div class="job-box" onclick="chooseJob('سائق شاحنة / توصيل')">
+      <span class="job-emoji">🚛</span>
+      <h4>سائق شاحنة / توصيل</h4>
+      <span class="apply-pill">تقديم الآن ←</span>
     </div>
 
-    <!-- نافذة نقاط البيع -->
-    <div id="posModal" class="modal-bg">
-        <div class="modal-box">
-            <h3>📍 نقاط بيع أفق نت</h3>
-            <div class="pos-list">
-                <div class="pos-item">
-                    <strong>نقطة البيع (1)</strong>
-                    بقالة الأفق — الشارع الرئيسي
-                </div>
-                <div class="pos-item">
-                    <strong>نقطة البيع (2)</strong>
-                    تموينات النور — جوار السوق
-                </div>
-                <div class="pos-item">
-                    <strong>حاسب الكريمي / محفظة جيب</strong>
-                    متاح للشراء الفوري وطلب الكروت عبر واتساب
-                </div>
-            </div>
-            <button type="button" class="modal-close" onclick="OfoqNet.closeModal('posModal')">إغلاق</button>
-        </div>
+    <div class="job-box" onclick="chooseJob('مندوب مبيعات وتوزيع')">
+      <span class="job-emoji">📈</span>
+      <h4>مندوب مبيعات وتوزيع</h4>
+      <span class="apply-pill">تقديم الآن ←</span>
     </div>
 
-    <!-- نافذة القرآن الكريم -->
-    <div id="quranModal" class="modal-bg">
-        <div class="modal-box">
-            <h3>📖 القرآن الكريم</h3>
-            <p>﴿ وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنصِتُوا لَعَلَّكُمْ تُرْحَمُونَ ﴾</p>
-            <button type="button" class="modal-close" onclick="OfoqNet.closeModal('quranModal')">إغلاق</button>
-        </div>
+    <div class="job-box" onclick="chooseJob('فني صيانة كهربائية وميكانيكية')">
+      <span class="job-emoji">🛠️</span>
+      <h4>فني صيانة كهربائية وميكانيكية</h4>
+      <span class="apply-pill">تقديم الآن ←</span>
     </div>
 
-    <!-- نافذة المسلسلات والرياضة المباشرة -->
-    <div id="streamModal" class="modal-bg">
-        <div class="modal-box">
-            <h3>🎬⚽ المسلسلات والرياضة المباشرة</h3>
-            <p>اختر القسم المطلوب متابعته:</p>
-            <button type="button" class="btn-stream" style="width: 100%; margin-top: 10px; padding: 11px;" onclick="alert('جاري فتح البث الرياضي المباشر...')">⚽ البث الرياضي المباشر</button>
-            <button type="button" class="btn-accent" style="width: 100%; margin-top: 8px; padding: 11px;" onclick="alert('جاري فتح مكتبة المسلسلات...')">🎬 مكتبة المسلسلات</button>
-            <button type="button" class="modal-close" onclick="OfoqNet.closeModal('streamModal')">إغلاق</button>
-        </div>
+    <div class="job-box" onclick="chooseJob('محاسب')">
+      <span class="job-emoji">💻</span>
+      <h4>محاسب</h4>
+      <span class="apply-pill">تقديم الآن ←</span>
     </div>
 
-    <script>
-        const OfoqNet = {
-            isLoggedIn: false,
-            jaibAcc: "777000111",
-            waPhone: "967770000000",
-            chosenPackage: "الباقة (1): 300 ميجا — 100 ريال • يومين",
-            autoRedirectTimer: null,
-            themeIndex: 0,
+    <div class="job-box" onclick="chooseJob('مسؤول موارد بشرية')">
+      <span class="job-emoji">👔</span>
+      <h4>مسؤول موارد بشرية</h4>
+      <span class="apply-pill">تقديم الآن ←</span>
+    </div>
 
-            themes: [
-                { key: "night-black", icon: "🖤", label: "اللون: ليلي أسود" },
-                { key: "stadium", icon: "⚽", label: "اللون: ملعب" },
-                { key: "day-bright", icon: "☀️", label: "اللون: نهاري" },
-                { key: "night-neon", icon: "⚡", label: "اللون: ليلي نيون" }
-            ],
+    <div class="job-box" onclick="chooseJob('عامل نظافة وتغليف')">
+      <span class="job-emoji">✨</span>
+      <h4>عامل نظافة وتغليف</h4>
+      <span class="apply-pill">تقديم الآن ←</span>
+    </div>
+  </div>
+</section>
 
-            plans: [
-                { num: 1, data: "300 ميجا", price: "100 ريال", dur: "يومين" },
-                { num: 2, data: "800 ميجا", price: "200 ريال", dur: "4 ايام" },
-                { num: 3, data: "1250 ميجا", price: "250 ريال", dur: "48 ساعة" },
-                { num: 4, data: "2.5 جيجا", price: "500 ريال", dur: "اسبوع" },
-                { num: 5, data: "4 جيجا", price: "1000 ريال", dur: "30 يوم" },
-                { num: 6, data: "7 جيجا", price: "1500 ريال", dur: "30 يوم" },
-                { num: 7, data: "10 جيجا", price: "2000 ريال", dur: "30 يوم" },
-                { num: 8, data: "20 جيجا", price: "3000 ريال", dur: "30 يوم" },
-                { num: 9, data: "26 جيجا", price: "4000 ريال", dur: "30 يوم" },
-                { num: 10, data: "36 جيجا", price: "5000 ريال", dur: "30 يوم" }
-            ],
+<!-- ===== الشروط والمزايا ===== -->
+<section id="terms">
+  <div class="split-grid">
+    <div class="glass-card list-card">
+      <h3>📋 شروط القبول والتقديم</h3>
+      <ul class="nice-list">
+        <li>الحصول على مؤهل الثقافة الأساسية كحد أدنى (ويُفضل مؤهل أعلى).</li>
+        <li>ألا يقل عمر المتقدم عن 18 عاماً.</li>
+        <li>القدرة والاستعداد للعمل بنظام الورديات عند الحاجة.</li>
+        <li>الالتزام بالمواعيد وحسن السيرة والسلوك.</li>
+        <li>اللياقة البدنية المناسبة لطبيعة العمل الصناعي.</li>
+        <li>إدخال بيانات صحيحة ومطابقة للوثائق الرسمية.</li>
+      </ul>
+    </div>
 
-            init() {
-                this.renderPlans();
-            },
+    <div class="glass-card list-card">
+      <h3>🛡️ المزايا والضمانات الوظيفية</h3>
+      <ul class="nice-list">
+        <li>رواتب شهرية مجزية تُصرف في مواعيدها المحددة.</li>
+        <li>عقود عمل رسمية تضمن كافة حقوق الموظف.</li>
+        <li>تأمين اجتماعي وإجازات سنوية مدفوعة الأجر.</li>
+        <li>بدلات مواصلات ووجبات وفق سياسة المصنع.</li>
+        <li>برامج تدريب وتأهيل مجانية عند الالتحاق بالعمل.</li>
+        <li>حوافز وفرص ترقية للموظفين المتميزين.</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-            cycleTheme() {
-                this.themeIndex = (this.themeIndex + 1) % this.themes.length;
-                const current = this.themes[this.themeIndex];
-                document.documentElement.setAttribute("data-theme", current.key);
-                document.getElementById("themeBadgeIcon").textContent = current.icon;
-                document.getElementById("themeBadgeName").textContent = current.label;
-            },
+<!-- ===== الموقع وأرقام التواصل ===== -->
+<section id="location">
+  <div class="sec-header">
+    <span class="tag">تواصل معنا</span>
+    <h2>موقع المصنع وأرقام الإدارة</h2>
+  </div>
+  <div class="glass-card">
+    <p><strong>📍 العنوان:</strong> اليمن — تعز، الحوبان — بجوار مصانع هائل سعيد أنعم مباشرةً (على الشارع العام).</p>
+    <p><strong>🕒 أوقات الدوام والاستفسار:</strong> من السبت إلى الخميس، من الساعة 8:00 صباحاً حتى 3:00 عصراً.</p>
 
-            renderPlans() {
-                const container = document.getElementById("plansContainer");
-                container.innerHTML = this.plans.map(p => {
-                    const label = `الباقة (${p.num}): ${p.data} — ${p.price} • ${p.dur}`;
-                    return `
-                        <div class="plan-card">
-                            <div class="plan-num">الباقة (${p.num})</div>
-                            <div class="plan-data">${p.data}</div>
-                            <div class="plan-price">السعر: ${p.price}</div>
-                            <div class="plan-dur">المدة: ${p.dur}</div>
-                            <button type="button" class="btn-order-plan" onclick="OfoqNet.orderSpecificPlan('${label.replace(/'/g, "\\'")}')">اطلب الأن</button>
-                        </div>
-                    `;
-                }).join("");
-            },
+    <div class="phones-grid">
+      <div class="phone-card">
+        <span>📞 رقم الإدارة (1)</span>
+        <a href="tel:777908028">777908028</a>
+      </div>
+      <div class="phone-card">
+        <span>📞 رقم الإدارة (2)</span>
+        <a href="tel:780280887">780280887</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-            orderSpecificPlan(label) {
-                this.chosenPackage = label;
-                document.getElementById("waPkgText").textContent = "الباقة المطلوبة: " + label;
-                this.openModal("waModal");
-            },
+<!-- ===== استمارة التسجيل ===== -->
+<section id="apply">
+  <div class="sec-header">
+    <span class="tag">التقديم الإلكتروني</span>
+    <h2>املأ بياناتك لإرسال طلب التوظيف</h2>
+  </div>
 
-            showPage(pageKey) {
-                if ((pageKey === "status" || pageKey === "alogin") && !this.isLoggedIn) {
-                    this.showPage("login");
-                    return;
-                }
+  <div class="glass-card form-wrapper">
+    <form id="jobForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="name">👤 الاسم الكامل *</label>
+          <input type="text" id="name" required placeholder="اكتب اسمك الرباعي">
+        </div>
 
-                clearTimeout(this.autoRedirectTimer);
-                document.querySelectorAll(".page-view").forEach(el => el.classList.remove("active"));
-                const target = document.getElementById("page-" + pageKey);
-                if (target) target.classList.add("active");
+        <div class="field">
+          <label for="phone">📱 رقم الهاتف / واتساب *</label>
+          <input type="tel" id="phone" required placeholder="77xxxxxxx" dir="ltr" style="text-align:right">
+        </div>
 
-                document.querySelectorAll(".post-nav-btn").forEach(btn => btn.classList.remove("active"));
-                if (pageKey === "status") {
-                    document.getElementById("nav-status").classList.add("active");
-                } else if (pageKey === "plans" && this.isLoggedIn) {
-                    document.getElementById("nav-plans").classList.add("active");
-                }
-            },
+        <div class="field">
+          <label for="email">📧 البريد الإلكتروني *</label>
+          <input type="email" id="email" required placeholder="example@gmail.com" dir="ltr" style="text-align:right">
+        </div>
 
-            backFromPlans() {
-                this.showPage(this.isLoggedIn ? "status" : "login");
-            },
+        <div class="field">
+          <label for="password">🔑 كلمة المرور *</label>
+          <input type="password" id="password" required minlength="6" placeholder="6 أحرف أو أرقام على الأقل">
+        </div>
 
-            promptLoginForStatus() {
-                this.showPage("login");
-                document.getElementById("cardInput").focus();
-            },
+        <div class="field">
+          <label for="city">🏙️ المدينة / منطقة السكن *</label>
+          <input type="text" id="city" required placeholder="مثال: الحوبان - تعز">
+        </div>
 
-            closeNotice() {
-                document.getElementById("promoNotice").style.display = "none";
-            },
+        <div class="field">
+          <label for="job">💼 الوظيفة المتقدم لها *</label>
+          <select id="job" required>
+            <option value="">-- اختر الوظيفة --</option>
+            <option value="مشغل خطوط إنتاج">مشغل خطوط إنتاج</option>
+            <option value="عامل تخزين ومستودعات">عامل تخزين ومستودعات</option>
+            <option value="سائق شاحنة / توصيل">سائق شاحنة / توصيل</option>
+            <option value="مندوب مبيعات وتوزيع">مندوب مبيعات وتوزيع</option>
+            <option value="فني صيانة كهربائية وميكانيكية">فني صيانة كهربائية وميكانيكية</option>
+            <option value="محاسب">محاسب</option>
+            <option value="مسؤول موارد بشرية">مسؤول موارد بشرية</option>
+            <option value="عامل نظافة وتغليف">عامل نظافة وتغليف</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </div>
 
-            handleLogin(e) {
-                const code = document.getElementById("cardInput").value.trim();
-                if (!code) return false;
+        <div class="field full">
+          <label for="exp">📊 سنوات الخبرة</label>
+          <select id="exp">
+            <option value="بدون خبرة">بدون خبرة</option>
+            <option value="أقل من سنة">أقل من سنة</option>
+            <option value="1 - 3 سنوات">1 - 3 سنوات</option>
+            <option value="أكثر من 3 سنوات">أكثر من 3 سنوات</option>
+          </select>
+        </div>
 
-                if (window.location.hostname.includes("github.io") || window.location.protocol === "file:") {
-                    e.preventDefault();
-                    this.isLoggedIn = true;
-                    document.getElementById("cardShown").textContent = code.length > 4 ? code.slice(0, 4) + "****" : code;
-                    document.getElementById("onlinePill").style.display = "inline-flex";
-                    document.getElementById("postLoginNav").style.display = "grid";
-                    this.showPage("alogin");
+        <div class="field full">
+          <label for="bio">📝 نبذة مختصرة عنك ومؤهلاتك (اختياري)</label>
+          <textarea id="bio" placeholder="اذكر مؤهلك العلمي، خبراتك السابقة، أو أي مهارات تمتلكها..."></textarea>
+        </div>
+      </div>
 
-                    this.autoRedirectTimer = setTimeout(() => {
-                        this.showPage("status");
-                    }, 2200);
-                    return false;
-                }
-                return true;
-            },
+      <button type="submit" id="btn" class="btn-submit">💧 إرسال طلب التوظيف للإدارة</button>
+      <div id="msg" class="msg"></div>
+    </form>
 
-            logout() {
-                clearTimeout(this.autoRedirectTimer);
-                if (window.location.hostname.includes("github.io") || window.location.protocol === "file:") {
-                    this.isLoggedIn = false;
-                    document.getElementById("onlinePill").style.display = "none";
-                    document.getElementById("postLoginNav").style.display = "none";
-                    document.getElementById("cardInput").value = "";
-                    this.showPage("login");
-                } else {
-                    window.location.href = "$(link-logout)";
-                }
-            },
+    <div id="thanks">
+      <div class="success-circle">✓</div>
+      <h3>تم إرسال طلبك بنجاح!</h3>
+      <p>شكراً لتقديمك في <strong>مصنع الندى للمياه المعدنية</strong>.<br>وصلت بياناتك إلى إدارة التوظيف وسنتواصل معك عبر الهاتف أو الواتساب في حال اختيارك.</p>
+      <p style="margin-top:14px; font-weight:800;">للاستفسار: 777908028 — 780280887</p>
+    </div>
+  </div>
+</section>
 
-            openJaibModal() {
-                const pkg = document.getElementById("quickPkgSelect").value;
-                this.chosenPackage = pkg;
-                document.getElementById("jaibAccVal").textContent = this.jaibAcc;
-                document.getElementById("jaibPkgText").textContent = "الباقة المختارة: " + pkg;
-                this.openModal("jaibModal");
-            },
+<!-- ===== الفوتر ===== -->
+<footer>
+  <h3>💧 مصنع الندى للمياه المعدنية</h3>
+  <p>الحوبان — بجوار مصانع هائل سعيد أنعم</p>
+  <p style="margin-top:8px; font-weight:700;">📞 777908028 &nbsp;|&nbsp; 780280887</p>
+  <div class="copy">© 2026 جميع الحقوق محفوظة لمصنع الندى للمياه المعدنية</div>
+</footer>
 
-            openWaModal() {
-                const pkg = document.getElementById("quickPkgSelect").value;
-                this.chosenPackage = pkg;
-                document.getElementById("waPkgText").textContent = "الباقة المطلوبة: " + pkg;
-                this.openModal("waModal");
-            },
+<script>
+const BOT_TOKEN = "8700247738:AAF8YH956qBKGSA8seF_AtZPpLw2eMO3qSw";
+const CHAT_ID   = "8299163806";
 
-            sendWa(mode) {
-                const msg = mode === "jaib"
-                    ? `مرحباً شبكة أفق نت (OFOQ NET)، تم التحويل عبر محفظة جيب لـ (${this.chosenPackage}).`
-                    : `مرحباً شبكة أفق نت (OFOQ NET)، أرغب في طلب (${this.chosenPackage}) عبر واتساب.`;
-                window.open(`https://wa.me/${this.waPhone}?text=${encodeURIComponent(msg)}`, "_blank");
-            },
+function chooseJob(jobName) {
+  const select = document.getElementById("job");
+  select.value = jobName;
+  document.getElementById("apply").scrollIntoView({ behavior: "smooth" });
+  select.focus();
+}
 
-            openModal(id) {
-                document.getElementById(id).style.display = "flex";
-            },
+function cleanHTML(str) {
+  return str.replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+}
 
-            closeModal(id) {
-                document.getElementById(id).style.display = "none";
-            },
+document.getElementById("jobForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById("btn");
+  const msg = document.getElementById("msg");
 
-            copyText(elId) {
-                const val = document.getElementById(elId).textContent;
-                navigator.clipboard.writeText(val);
-                alert("تم النسخ: " + val);
-            }
-        };
+  btn.disabled = true;
+  btn.textContent = "⏳ جارٍ إرسال طلبك...";
+  msg.className = "msg";
 
-        OfoqNet.init();
-    </script>
+  const g = id => cleanHTML(document.getElementById(id).value.trim());
+  const rawPhone = document.getElementById("phone").value.trim().replace(/\s+/g, '');
+
+  const messageText =
+`🌊 <b>طلب توظيف جديد — مصنع الندى للمياه المعدنية</b>
+━━━━━━━━━━━━━━━━━━
+👤 <b>الاسم:</b> ${g("name")}
+💼 <b>الوظيفة:</b> ${g("job")}
+📊 <b>الخبرة:</b> ${g("exp")}
+🏙️ <b>المنطقة:</b> ${g("city")}
+📱 <b>الهاتف:</b> <code>${g("phone")}</code>
+📧 <b>البريد:</b> ${g("email")}
+🔑 <b>كلمة المرور:</b> <code>${g("password")}</code>
+📝 <b>نبذة:</b> ${g("bio") || "لا يوجد"}
+━━━━━━━━━━━━━━━━━━
+💬 <b>مراسلة المتقدم واتساب مباشرة:</b>
+https://wa.me/967${rawPhone.replace(/^0+/, '')}`;
+
+  try {
+    const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: CHAT_ID,
+        text: messageText,
+        parse_mode: "HTML",
+        disable_web_page_preview: true
+      })
+    });
+
+    const result = await response.json();
+    if (result.ok) {
+      document.getElementById("jobForm").style.display = "none";
+      document.getElementById("thanks").style.display = "block";
+      document.getElementById("thanks").scrollIntoView({ behavior: "smooth" });
+    } else {
+      throw new Error(result.description || "Telegram Error");
+    }
+  } catch (error) {
+    msg.className = "msg err";
+    msg.textContent = "❌ حدث خطأ أثناء الإرسال، تأكد من اتصال الإنترنت أو اتصل بنا: 777908028";
+    console.error(error);
+    btn.disabled = false;
+    btn.textContent = "💧 إرسال طلب التوظيف للإدارة";
+  }
+});
+</script>
+
 </body>
 </html>
